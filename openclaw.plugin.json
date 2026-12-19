@@ -20,6 +20,11 @@
         "minimum": 1,
         "description": "Demo time-warp factor. 60 = one real minute per simulated hour. Default 1 (real time)."
       },
+      "warpLeadSeconds": {
+        "type": "number",
+        "minimum": 30,
+        "description": "Time-warp only: seconds between planning and the first reminder. Default 120."
+      },
       "guard": {
         "type": "boolean",
         "description": "Block reminders that do not match the checked plan. Default true. Set false only for ablation experiments."

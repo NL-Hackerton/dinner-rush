@@ -1,0 +1,31 @@
+{
+  "id": "mac-and-cheese",
+  "name": "Mac and cheese",
+  "steps": [
+    {
+      "id": "boil",
+      "label": "Boil the macaroni",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": false,
+      "maxHoldMinutes": 15
+    },
+    {
+      "id": "sauce",
+      "label": "Make the cheese sauce and stir in the macaroni",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 15
+    },
+    {
+      "id": "bake",
+      "label": "Bake the mac and cheese",
+      "minutes": 25,
+      "equipment": "oven",
+      "ovenTempC": 190,
+      "handsOn": false,
+      "maxHoldMinutes": 60
+    }
+  ]
+}

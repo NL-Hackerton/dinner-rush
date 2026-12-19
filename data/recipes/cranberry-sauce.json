@@ -1,0 +1,14 @@
+{
+  "id": "cranberry-sauce",
+  "name": "Cranberry sauce",
+  "steps": [
+    {
+      "id": "simmer",
+      "label": "Simmer the cranberries with sugar and orange",
+      "minutes": 15,
+      "equipment": "burner",
+      "handsOn": false,
+      "minGapAfterMinutes": 30
+    }
+  ]
+}

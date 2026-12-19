@@ -1,0 +1,47 @@
+{
+  "name": "dinner-rush",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin and skill that plans conflict-free cooking schedules for multi-dish meals, registers timed reminders and replans on delays.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "openclaw": "2026.12.15"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.15"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.15",
+      "minGatewayVersion": "2026.12.15"
+    },
+    "build": {
+      "openclawVersion": "2026.12.15",
+      "pluginSdkVersion": "2026.12.15"
+    }
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "skills",
+    "data",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ]
+}

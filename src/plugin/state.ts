@@ -8,6 +8,8 @@ export interface JobSpec {
   /** Automation job name, `dr-<planShort>-<n>`. */
   name: string;
   reminder: Reminder;
+  /** Kitchen clock ("HH:MM") the reminder stands for; differs from `reminder.at` in a time-warp demo. */
+  clock: string;
   /** Automation job id, captured by the after_tool_call hook once saved. */
   jobId?: string;
 }
@@ -18,9 +20,12 @@ export interface PlanState {
   createdAt: string;
   input: PlanInput;
   schedule: Schedule;
-  /** Real-time anchor used for time-warped demo reminders. */
-  anchor: string;
+  /** Demo time-warp factor (1 = real time). */
   timeScale: number;
+  /** Real time of the first plan; with warpAnchorAt it pins the time-warp mapping across replans. */
+  warpNow: string;
+  /** Simulated instant that maps to warpNow + 1 minute. */
+  warpAnchorAt: string;
   sha256: string;
   jobs: JobSpec[];
   /** Jobs from previous revisions that must be removed. */
@@ -31,13 +36,6 @@ export interface PlanState {
 export interface KitchenProfile extends Kitchen {
   updatedAt: string;
   notes?: string;
-}
-
-/** Wall-clock "HH:MM" in the serve time's own UTC offset, for a simulated offset in minutes. */
-export function localClock(serveAt: string, simOffset: number): string {
-  const m = serveAt.match(/([+-])(\d{2}):(\d{2})$/);
-  const offset = m ? (m[1] === "-" ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3], 10)) : 0;
-  return new Date(Date.parse(serveAt) + (simOffset + offset) * 60000).toISOString().slice(11, 16);
 }
 
 export function stateDir(workspaceDir: string): string {

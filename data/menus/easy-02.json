@@ -1,0 +1,89 @@
+{
+  "title": "Salmon supper for 2",
+  "serveAt": "2026-12-24T19:00:00+09:00",
+  "startAt": "2026-12-24T18:00:00+09:00",
+  "kitchen": {
+    "ovens": 1,
+    "burners": 2,
+    "cooks": [
+      "Alex"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "baked-salmon",
+      "name": "Baked salmon",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Season the salmon fillets",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the salmon",
+          "minutes": 15,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 5
+        }
+      ]
+    },
+    {
+      "id": "garden-salad",
+      "name": "Garden salad",
+      "steps": [
+        {
+          "id": "chop",
+          "label": "Wash and chop the salad vegetables",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "toss",
+          "label": "Dress and toss the salad",
+          "minutes": 5,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "squash-soup",
+      "name": "Butternut squash soup",
+      "steps": [
+        {
+          "id": "chop",
+          "label": "Peel and chop the squash",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "simmer",
+          "label": "Simmer the squash with stock",
+          "minutes": 30,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "blend",
+          "label": "Blend the soup and keep it warm",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 20
+        }
+      ]
+    }
+  ]
+}

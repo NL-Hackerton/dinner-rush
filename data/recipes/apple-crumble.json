@@ -1,0 +1,23 @@
+{
+  "id": "apple-crumble",
+  "name": "Apple crumble",
+  "steps": [
+    {
+      "id": "prep",
+      "label": "Slice the apples and rub the crumble topping",
+      "minutes": 20,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "bake",
+      "label": "Bake the apple crumble",
+      "minutes": 40,
+      "equipment": "oven",
+      "ovenTempC": 180,
+      "handsOn": false,
+      "minGapAfterMinutes": 15
+    }
+  ]
+}

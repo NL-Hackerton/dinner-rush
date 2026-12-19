@@ -1,0 +1,30 @@
+{
+  "id": "green-beans",
+  "name": "Garlic green beans",
+  "steps": [
+    {
+      "id": "trim",
+      "label": "Trim the green beans",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 120
+    },
+    {
+      "id": "blanch",
+      "label": "Blanch the green beans",
+      "minutes": 5,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "saute",
+      "label": "Saute the green beans with garlic",
+      "minutes": 8,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 10
+    }
+  ]
+}

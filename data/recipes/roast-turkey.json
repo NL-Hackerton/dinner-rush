@@ -1,0 +1,32 @@
+{
+  "id": "roast-turkey",
+  "name": "Roast turkey",
+  "steps": [
+    {
+      "id": "prep",
+      "label": "Season and truss the turkey",
+      "minutes": 20,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "roast",
+      "label": "Put the turkey in the oven",
+      "minutes": 210,
+      "equipment": "oven",
+      "ovenTempC": 175,
+      "handsOn": false,
+      "maxHoldMinutes": 45,
+      "minGapAfterMinutes": 30
+    },
+    {
+      "id": "carve",
+      "label": "Carve the turkey",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 15
+    }
+  ]
+}

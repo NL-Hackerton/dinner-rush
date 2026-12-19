@@ -1,0 +1,23 @@
+{
+  "id": "roasted-vegetables",
+  "name": "Roasted root vegetables",
+  "steps": [
+    {
+      "id": "cut",
+      "label": "Peel and cut the root vegetables",
+      "minutes": 20,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "roast",
+      "label": "Roast the root vegetables",
+      "minutes": 40,
+      "equipment": "oven",
+      "ovenTempC": 220,
+      "handsOn": false,
+      "maxHoldMinutes": 30
+    }
+  ]
+}

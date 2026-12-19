@@ -1,0 +1,23 @@
+{
+  "id": "brussels-sprouts",
+  "name": "Roasted Brussels sprouts",
+  "steps": [
+    {
+      "id": "halve",
+      "label": "Trim and halve the Brussels sprouts",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 120
+    },
+    {
+      "id": "roast",
+      "label": "Roast the Brussels sprouts",
+      "minutes": 25,
+      "equipment": "oven",
+      "ovenTempC": 220,
+      "handsOn": false,
+      "maxHoldMinutes": 20
+    }
+  ]
+}

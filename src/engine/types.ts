@@ -125,8 +125,9 @@ export interface PlanResult {
   schedule?: Schedule;
   /**
    * When infeasible: the earliest serve offset (minutes, >= 0) that works and
-   * why. -1 means no feasible serve time was found within the search window;
-   * in that case `schedule` is undefined.
+   * why. -1 means no serve time within the search window satisfies every
+   * rule: plan() then returns no schedule; replan() returns a best-effort
+   * schedule (hold limits relaxed) and lists its violations.
    */
   infeasible?: { earliestServeDelayMinutes: number; reason: string };
   violations: Violation[];

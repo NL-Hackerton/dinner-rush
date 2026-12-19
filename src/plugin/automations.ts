@@ -7,8 +7,8 @@ export const REMINDER_MARKER = "[dinner-rush]";
 export const MAX_REMINDERS = 8;
 
 /**
- * Merge reminders that fire close together into one message so a small model
- * registers few jobs and the cooks get fewer interruptions. Reminders within
+ * Merge reminders that fire close together into one message so the cooks get
+ * fewer interruptions. Reminders within
  * `windowMinutes` real minutes of the first one in a group are merged.
  */
 export function groupReminders(reminders: Reminder[], windowMinutes: number): Reminder[] {
@@ -41,7 +41,16 @@ export function jobName(planId: string, revision: number, index: number): string
   return `dr-${planId}-r${revision}-${index + 1}`;
 }
 
-export function jobArgs(spec: JobSpec, sessionTarget: string) {
+/** A one-shot OpenClaw automation that fires a Dinner Rush reminder. */
+export interface ReminderJob {
+  name: string;
+  schedule: { kind: "at"; at: string };
+  sessionTarget: string;
+  payload: { kind: "systemEvent"; text: string };
+  deleteAfterRun: true;
+}
+
+export function jobArgs(spec: JobSpec, sessionTarget: string): ReminderJob {
   return {
     name: spec.name,
     schedule: { kind: "at", at: spec.reminder.at },
@@ -51,21 +60,32 @@ export function jobArgs(spec: JobSpec, sessionTarget: string) {
   };
 }
 
-/** Exact `automations` tool calls the agent must make, in order. */
-export function automationCalls(plan: PlanState): Record<string, unknown>[] {
-  const calls: Record<string, unknown>[] = [];
-  for (const old of plan.retiredJobs) {
-    if (old.jobId) calls.push({ action: "remove", id: old.jobId });
-  }
-  if (plan.jobs.length > 0) {
-    calls.push({ action: "plan", names: plan.jobs.map((j) => j.name) });
-    plan.jobs.forEach((j, i) => calls.push({ action: "add", position: i + 1, job: jobArgs(j, plan.sessionTarget) }));
-  }
-  return calls;
-}
+export type GuardDecision = { kind: "allow" } | { kind: "block"; note: string };
 
-export function formatCalls(calls: Record<string, unknown>[]): string {
-  return calls.map((c, i) => `${i + 1}. automations ${JSON.stringify(c)}`).join("\n");
+/**
+ * Decide whether an agent-made `automations` call may run. Dinner Rush
+ * reminders are created and deleted only by dinner_plan / dinner_replan, which
+ * save exactly the checked plan; the agent may not add, edit or delete them by
+ * hand. Every other automation passes untouched.
+ */
+export function guardAutomationsCall(params: Record<string, unknown>, plan: PlanState | undefined): GuardDecision {
+  const action = params.action;
+  const job = typeof params.job === "object" && params.job !== null ? params.job : {};
+  const name = "name" in job && typeof job.name === "string" ? job.name : "";
+  const payload = "payload" in job && typeof job.payload === "object" && job.payload !== null ? job.payload : {};
+  const text = "text" in payload && typeof payload.text === "string" ? payload.text : "";
+  const names = Array.isArray(params.names) ? params.names : [];
+  const touchesNew =
+    name.startsWith("dr-") || text.includes(REMINDER_MARKER) || names.some((n) => typeof n === "string" && n.startsWith("dr-"));
+  const ids = new Set([...(plan?.jobs ?? []), ...(plan?.retiredJobs ?? [])].map((j) => j.jobId).filter(Boolean));
+  const touchesSaved = typeof params.id === "string" && ids.has(params.id);
+  if ((action === "plan" || action === "add") && touchesNew) {
+    return { kind: "block", note: "Dinner Rush guard: cooking reminders are created only by dinner_plan and dinner_replan, which save exactly the checked plan. Do not create them with automations." };
+  }
+  if (action !== "add" && action !== "plan" && action !== "list" && action !== "get" && touchesSaved) {
+    return { kind: "block", note: `Dinner Rush guard: job ${params.id} is a reminder of plan ${plan?.planId}. Use dinner_replan to move or cancel cooking reminders.` };
+  }
+  return { kind: "allow" };
 }
 
 /** Find the job spec an incoming automations "add" refers to. */
@@ -75,7 +95,6 @@ export function findJob(plan: PlanState | undefined, name: unknown): JobSpec | u
 }
 
 export function reminderText(plan: PlanState, spec: JobSpec): string {
-  const when = new Date(spec.reminder.at);
-  const sim = plan.timeScale > 1 ? " (time-warp demo)" : "";
-  return `Dinner Rush reminder${sim} for "${plan.input.title}":\n${spec.reminder.text}\n(planned ${when.toISOString()}, plan ${plan.planId} rev ${plan.revision})`;
+  const warp = plan.timeScale > 1 ? `, time-warp ${plan.timeScale}x` : "";
+  return `Reminder ${spec.clock} — ${plan.input.title}\n${spec.reminder.text}\n(plan ${plan.planId} rev ${plan.revision}${warp})`;
 }

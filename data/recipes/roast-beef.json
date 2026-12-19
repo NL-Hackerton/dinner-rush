@@ -1,0 +1,40 @@
+{
+  "id": "roast-beef",
+  "name": "Roast beef",
+  "steps": [
+    {
+      "id": "season",
+      "label": "Season the beef roast",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "sear",
+      "label": "Sear the beef roast on all sides",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 10
+    },
+    {
+      "id": "roast",
+      "label": "Put the beef roast in the oven",
+      "minutes": 75,
+      "equipment": "oven",
+      "ovenTempC": 200,
+      "handsOn": false,
+      "maxHoldMinutes": 20,
+      "minGapAfterMinutes": 20
+    },
+    {
+      "id": "slice",
+      "label": "Slice the roast beef",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 10
+    }
+  ]
+}

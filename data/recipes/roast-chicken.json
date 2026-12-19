@@ -1,0 +1,32 @@
+{
+  "id": "roast-chicken",
+  "name": "Roast chicken",
+  "steps": [
+    {
+      "id": "prep",
+      "label": "Season the chicken",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "roast",
+      "label": "Put the chicken in the oven",
+      "minutes": 80,
+      "equipment": "oven",
+      "ovenTempC": 200,
+      "handsOn": false,
+      "maxHoldMinutes": 20,
+      "minGapAfterMinutes": 10
+    },
+    {
+      "id": "carve",
+      "label": "Carve the chicken",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 10
+    }
+  ]
+}

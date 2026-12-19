@@ -1,0 +1,31 @@
+{
+  "id": "dinner-rolls",
+  "name": "Dinner rolls",
+  "steps": [
+    {
+      "id": "shape",
+      "label": "Shape the dinner rolls",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 0
+    },
+    {
+      "id": "rise",
+      "label": "Let the rolls rise",
+      "minutes": 60,
+      "equipment": "none",
+      "handsOn": false,
+      "maxHoldMinutes": 20
+    },
+    {
+      "id": "bake",
+      "label": "Bake the dinner rolls",
+      "minutes": 20,
+      "equipment": "oven",
+      "ovenTempC": 190,
+      "handsOn": false,
+      "maxHoldMinutes": 60
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "09-oven-down-busy",
+  "description": "One of two ovens fails while the turkey and the pie share the other oven.",
+  "menu": "medium-06",
+  "nowOffsetMinutes": -100,
+  "event": {
+    "type": "equipment_down",
+    "equipment": "oven",
+    "count": 1
+  }
+}

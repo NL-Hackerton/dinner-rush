@@ -1,0 +1,23 @@
+{
+  "id": "baked-salmon",
+  "name": "Baked salmon",
+  "steps": [
+    {
+      "id": "prep",
+      "label": "Season the salmon fillets",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Bake the salmon",
+      "minutes": 15,
+      "equipment": "oven",
+      "ovenTempC": 200,
+      "handsOn": false,
+      "maxHoldMinutes": 5
+    }
+  ]
+}

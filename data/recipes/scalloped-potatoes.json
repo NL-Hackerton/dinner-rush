@@ -1,0 +1,24 @@
+{
+  "id": "scalloped-potatoes",
+  "name": "Scalloped potatoes",
+  "steps": [
+    {
+      "id": "slice",
+      "label": "Slice the potatoes and layer them with cream",
+      "minutes": 20,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Bake the scalloped potatoes",
+      "minutes": 75,
+      "equipment": "oven",
+      "ovenTempC": 180,
+      "handsOn": false,
+      "maxHoldMinutes": 60,
+      "minGapAfterMinutes": 10
+    }
+  ]
+}

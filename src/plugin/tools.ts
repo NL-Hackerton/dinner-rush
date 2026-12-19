@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import type { Dish, Kitchen, PlanInput, ReplanEvent, Schedule } from "../engine/types.ts";
-import { check, ganttSvg, ganttText, plan, replan, toReminders } from "../engine/index.ts";
-import { automationCalls, compactReminders, formatCalls, jobName } from "./automations.ts";
+import type { Dish, Kitchen, PlanInput, ReminderOptions, ReplanEvent } from "../engine/types.ts";
+import { check, clockAt, formatIso, ganttSvg, ganttText, plan, reminderAnchor, replan, simulatedMinute, toReminders } from "../engine/index.ts";
+import { compactReminders, jobName } from "./automations.ts";
+import { type Scheduler, syncReminders } from "./scheduler.ts";
 import { allRecipes, findRecipe, parseStepLine, slug } from "./recipes.ts";
 import {
   type JobSpec,
   type PlanState,
   hashSchedule,
-  localClock,
   readKitchen,
   readPlan,
   writeArtifact,
@@ -20,6 +20,8 @@ import { runSheetHtml, runSheetMarkdown } from "./runsheet.ts";
 export interface DinnerRushConfig {
   /** Demo time-warp factor: 60 means one real minute per simulated hour. Default 1 (real time). */
   timeScale?: number;
+  /** Time-warp only: seconds between planning and the first reminder. Default 120. */
+  warpLeadSeconds?: number;
   /** Set to false to disable the reminder guard hook (ablation experiments only). */
   guard?: boolean;
   /** Where reminder jobs run. Default "main". */
@@ -47,19 +49,12 @@ function zoneOffsetMinutes(timeZone: string, at: Date): number {
   return Math.round((asUtc - at.getTime()) / 60000);
 }
 
+/** ISO-8601 with the given UTC offset, e.g. "2026-12-24T18:00:00+09:00". */
 function isoWithOffset(date: Date, offsetMinutes: number): string {
-  const local = new Date(date.getTime() + offsetMinutes * 60000);
   const sign = offsetMinutes >= 0 ? "+" : "-";
   const abs = Math.abs(offsetMinutes);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${local.toISOString().slice(0, 19)}${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
-}
-
-/** Shift an ISO date-time by minutes, keeping its UTC offset. */
-function shiftIso(iso: string, minutes: number): string {
-  const m = iso.match(/([+-])(\d{2}):(\d{2})$/);
-  const offset = m ? (m[1] === "-" ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3], 10)) : 0;
-  return isoWithOffset(new Date(Date.parse(iso) + minutes * 60000), offset);
+  const zone = `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+  return formatIso(date.getTime(), `2000-01-01T00:00:00${zone}`);
 }
 
 /** Accepts ISO-8601 or a clock time like "18:00" / "6pm" (today, or tomorrow if already past). */
@@ -83,53 +78,50 @@ export function resolveServeAt(text: string, timeZone: string, now: Date): strin
   return isoWithOffset(new Date(target), offset);
 }
 
-/** Map a simulated offset (minutes relative to serve time) to a real instant. */
-export function realTime(state: Pick<PlanState, "input" | "anchor" | "timeScale" | "schedule">, simOffset: number): Date {
-  if (state.timeScale <= 1) return new Date(Date.parse(state.input.serveAt) + simOffset * 60000);
-  return new Date(Date.parse(state.anchor) + (simOffset - firstStart(state.schedule)) * (60000 / state.timeScale));
-}
-
-/** Inverse of realTime: the simulated offset that corresponds to a real instant. */
-export function simOffsetAt(state: Pick<PlanState, "input" | "anchor" | "timeScale" | "schedule">, at: Date): number {
-  if (state.timeScale <= 1) return Math.floor((at.getTime() - Date.parse(state.input.serveAt)) / 60000);
-  return Math.floor(firstStart(state.schedule) + ((at.getTime() - Date.parse(state.anchor)) * state.timeScale) / 60000);
-}
-
-function firstStart(schedule: Schedule): number {
-  return schedule.steps.reduce((min, s) => Math.min(min, s.start), 0);
+/** Time-warp options that stay fixed across replans so already-set reminders keep their real times. */
+function warpOptions(state: Pick<PlanState, "timeScale" | "warpNow" | "warpAnchorAt">): ReminderOptions {
+  return state.timeScale > 1 ? { timeScale: state.timeScale, now: new Date(state.warpNow), anchorAt: state.warpAnchorAt } : {};
 }
 
 function buildJobs(state: Omit<PlanState, "jobs" | "retiredJobs" | "sha256">, now: Date): JobSpec[] {
-  const base = toReminders(state.input, state.schedule, {});
-  const serve = Date.parse(state.input.serveAt);
-  const mapped = base
-    .map((r) => {
-      const sim = Math.round((Date.parse(r.at) - serve) / 60000);
-      return { ...r, at: realTime(state, sim).toISOString() };
-    })
-    .filter((r) => Date.parse(r.at) > now.getTime() + 5000);
-  const grouped = compactReminders(mapped, Math.max(1, state.timeScale));
-  return grouped.map((reminder, i) => ({ name: jobName(state.planId, state.revision, i), reminder }));
+  const upcoming = toReminders(state.input, state.schedule, warpOptions(state)).filter(
+    (r) => Date.parse(r.at) > now.getTime() + 5000,
+  );
+  const grouped = compactReminders(upcoming, Math.max(1, state.timeScale));
+  return grouped.map((reminder, i) => ({
+    name: jobName(state.planId, state.revision, i),
+    reminder,
+    clock: clockAt(state.schedule.serveAt, Math.round(simulatedMinute(state.schedule, new Date(reminder.at), warpOptions(state)))),
+  }));
 }
 
 function summarize(state: PlanState): string {
-  const first = firstStart(state.schedule);
+  const serveAt = state.schedule.serveAt;
+  const first = state.schedule.steps.reduce((min, s) => Math.min(min, s.start), 0);
   return [
-    `Plan ${state.planId} rev ${state.revision}: "${state.input.title}", serve at ${localClock(state.input.serveAt, 0)} (${state.input.serveAt}).`,
-    `Start cooking ${-first} minutes before serving (${localClock(state.input.serveAt, first)}). ${state.schedule.steps.length} steps, 0 rule violations (checked).`,
+    `Plan ${state.planId} rev ${state.revision}: "${state.input.title}", serve at ${clockAt(serveAt, 0)} (${serveAt}).`,
+    `Start cooking ${-first} minutes before serving (${clockAt(serveAt, first)}). ${state.schedule.steps.length} steps, 0 rule violations (checked).`,
     state.timeScale > 1
-      ? `Time-warp demo: ${state.timeScale}x, the first reminder fires about 1 minute from now.`
+      ? `Time-warp demo: ${state.timeScale}x (one real minute = ${state.timeScale} kitchen minutes).`
       : `Reminders fire in real time.`,
   ].join("\n");
 }
 
-function nextSteps(state: PlanState): string {
-  const calls = automationCalls(state);
-  if (calls.length === 0) return "No reminders to schedule.";
-  return [
-    "NEXT: register the reminders. Call the automations tool once per line below, in order, copying the JSON arguments exactly. Do not change any value. Then tell the user how many reminders are scheduled.",
-    formatCalls(calls),
-  ].join("\n");
+/** Save the plan's reminders in OpenClaw automations, persist the plan, and describe the outcome. */
+async function scheduleAndSave(workspaceDir: string, state: PlanState, scheduler: Scheduler | undefined): Promise<string> {
+  if (!scheduler) {
+    writePlan(workspaceDir, state);
+    return "Reminders: not saved — the OpenClaw scheduler is not available in this process (run the Gateway).";
+  }
+  const sync = await syncReminders(scheduler, state);
+  writePlan(workspaceDir, state);
+  const first = state.jobs.find((j) => j.jobId);
+  const lines = [
+    `Reminders: ${sync.added} saved in OpenClaw automations${sync.removed ? `, ${sync.removed} outdated removed` : ""}.` +
+      (first ? ` First: ${first.clock} kitchen time (fires ${first.reminder.at}).` : ""),
+  ];
+  if (sync.failed.length > 0) lines.push(`Not saved (tell the user): ${sync.failed.join("; ")}`);
+  return lines.join("\n");
 }
 
 function saveArtifacts(workspaceDir: string, state: PlanState): { svg: string; html: string } {
@@ -174,7 +166,13 @@ export interface PlanParams {
   cooks?: string[];
 }
 
-export function toolPlan(workspaceDir: string, params: PlanParams, cfg: DinnerRushConfig, now = new Date()): { text: string; state?: PlanState } {
+export async function toolPlan(
+  workspaceDir: string,
+  params: PlanParams,
+  cfg: DinnerRushConfig,
+  scheduler: Scheduler | undefined,
+  now = new Date(),
+): Promise<{ text: string; state?: PlanState }> {
   const recipes = allRecipes(workspaceDir);
   const missing: string[] = [];
   const dishes: Dish[] = [];
@@ -205,9 +203,13 @@ export function toolPlan(workspaceDir: string, params: PlanParams, cfg: DinnerRu
   writeKitchen(workspaceDir, kitchen);
 
   const timeZone = cfg.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timeScale = Math.max(1, cfg.timeScale ?? 1);
+  const serveAt = resolveServeAt(params.serveAt, timeZone, now);
   const input: PlanInput = {
     title: params.title?.trim() || `Dinner for ${kitchen.cooks.length > 1 ? "the household" : kitchen.cooks[0]}`,
-    serveAt: resolveServeAt(params.serveAt, timeZone, now),
+    serveAt,
+    // In real time nothing can start in the past; a time-warp demo replays the whole day.
+    ...(timeScale > 1 ? {} : { startAt: formatIso(now.getTime(), serveAt) }),
     kitchen,
     dishes,
   };
@@ -225,15 +227,16 @@ export function toolPlan(workspaceDir: string, params: PlanParams, cfg: DinnerRu
 
   const previous = readPlan(workspaceDir);
   const planId = createHash("sha256").update(JSON.stringify(input) + now.toISOString()).digest("hex").slice(0, 6);
-  const timeScale = Math.max(1, cfg.timeScale ?? 1);
   const base = {
     planId,
     revision: 1,
     createdAt: now.toISOString(),
     input,
     schedule: result.schedule,
-    anchor: new Date(now.getTime() + 60000).toISOString(),
     timeScale,
+    // reminderClock fires the anchor at warpNow + 1 minute.
+    warpNow: new Date(now.getTime() + ((cfg.warpLeadSeconds ?? 120) - 60) * 1000).toISOString(),
+    warpAnchorAt: reminderAnchor(result.schedule),
     sessionTarget: cfg.sessionTarget ?? "main",
   };
   const state: PlanState = {
@@ -242,21 +245,20 @@ export function toolPlan(workspaceDir: string, params: PlanParams, cfg: DinnerRu
     jobs: buildJobs(base, now),
     retiredJobs: previous ? pendingJobs(previous, now) : [],
   };
-  writePlan(workspaceDir, state);
   const files = saveArtifacts(workspaceDir, state);
+  const scheduled = await scheduleAndSave(workspaceDir, state, scheduler);
   return {
     state,
     text: [
+      "Show the user this plan (0 rule violations, already checked):",
       summarize(state),
+      scheduled,
       "",
-      "Gantt (15-minute columns):",
-      ganttText(state.schedule),
+      ganttText(state.schedule, state.input),
       "",
       runSheetMarkdown(state),
       "",
-      `Files: ${files.svg}, ${files.html}`,
-      "",
-      nextSteps(state),
+      `Printable run sheet: ${files.html}  Chart: ${files.svg}`,
     ].join("\n"),
   };
 }
@@ -265,11 +267,10 @@ function pendingJobs(state: PlanState, now: Date): JobSpec[] {
   return [...state.jobs, ...state.retiredJobs].filter((j) => j.jobId && Date.parse(j.reminder.at) > now.getTime());
 }
 
-export function toolCheck(workspaceDir: string, scheduleJson?: string): string {
+export function toolCheck(workspaceDir: string): string {
   const state = readPlan(workspaceDir);
   if (!state) return "No plan yet. Call dinner_plan first.";
-  const schedule: Schedule = scheduleJson ? JSON.parse(scheduleJson) : state.schedule;
-  const violations = check(state.input, schedule);
+  const violations = check(state.input, state.schedule);
   if (violations.length === 0) return `OK: 0 violations for plan ${state.planId} rev ${state.revision}.`;
   return `${violations.length} violations:\n${violations.map((v) => `- ${v.kind}: ${v.message}`).join("\n")}`;
 }
@@ -282,7 +283,12 @@ export interface ReplanParams {
   count?: number;
 }
 
-export function toolReplan(workspaceDir: string, params: ReplanParams, now = new Date()): { text: string; state?: PlanState } {
+export async function toolReplan(
+  workspaceDir: string,
+  params: ReplanParams,
+  scheduler: Scheduler | undefined,
+  now = new Date(),
+): Promise<{ text: string; state?: PlanState }> {
   const state = readPlan(workspaceDir);
   if (!state) return { text: "No plan yet. Call dinner_plan first." };
   const recipes = new Map(state.input.dishes.map((d) => [d.id, d]));
@@ -305,7 +311,7 @@ export function toolReplan(workspaceDir: string, params: ReplanParams, now = new
       break;
     case "step_done": {
       if (!dishId) throw new ToolInputError('A "step_done" needs dish.');
-      const nowSim = simOffsetAt(state, now);
+      const nowSim = simulatedMinute(state.schedule, now, warpOptions(state));
       const running = state.schedule.steps.find((s) => s.dishId === dishId && s.start <= nowSim && s.end > nowSim);
       event = { type: "step_done", dishId, stepId: running?.stepId ?? state.schedule.steps.find((s) => s.dishId === dishId)!.stepId };
       break;
@@ -313,35 +319,23 @@ export function toolReplan(workspaceDir: string, params: ReplanParams, now = new
     default:
       throw new ToolInputError('event must be one of "delay", "equipment_down", "serve_shift", "step_done".');
   }
-  const nowSim = simOffsetAt(state, now);
-  const { result, diff } = replan(state.input, state.schedule, event, nowSim);
-  if (!result.ok || !result.schedule) {
-    const why = result.infeasible ? result.infeasible.reason : result.violations.map((v) => v.message).join("; ");
-    return { text: `Could not replan: ${why}. Suggest moving the serve time with event "serve_shift".` };
+  const nowSim = Math.floor(simulatedMinute(state.schedule, now, warpOptions(state)));
+  const { result, diff, input } = replan(state.input, state.schedule, event, nowSim, warpOptions(state));
+  const violations = result.schedule ? check(input, result.schedule) : result.violations;
+  if (!result.schedule || violations.length > 0) {
+    const why = result.infeasible?.reason ?? violations.map((v) => v.message).join("; ");
+    return { text: `Could not find a rule-abiding plan after this change: ${why}. Ask the user whether to move the serve time (event "serve_shift").` };
   }
-  const input: PlanInput =
-    event.type === "serve_shift"
-      ? { ...state.input, serveAt: shiftIso(state.input.serveAt, event.minutes) }
-      : event.type === "equipment_down"
-        ? {
-            ...state.input,
-            kitchen: {
-              ...state.input.kitchen,
-              ovens: event.equipment === "oven" ? Math.max(0, state.input.kitchen.ovens - event.count) : state.input.kitchen.ovens,
-              burners: event.equipment === "burner" ? Math.max(0, state.input.kitchen.burners - event.count) : state.input.kitchen.burners,
-            },
-          }
-        : state.input;
-  const violations = check(input, result.schedule);
-  if (violations.length > 0) throw new Error(`Internal error: replan produced ${violations.length} violations.`);
+  const serveMoved = result.schedule.serveAt !== state.schedule.serveAt;
   const base = {
     planId: state.planId,
     revision: state.revision + 1,
     createdAt: now.toISOString(),
     input,
     schedule: result.schedule,
-    anchor: state.anchor,
     timeScale: state.timeScale,
+    warpNow: state.warpNow,
+    warpAnchorAt: state.warpAnchorAt,
     sessionTarget: state.sessionTarget,
   };
   const next: PlanState = {
@@ -350,18 +344,21 @@ export function toolReplan(workspaceDir: string, params: ReplanParams, now = new
     jobs: buildJobs(base, now),
     retiredJobs: pendingJobs(state, now),
   };
-  writePlan(workspaceDir, next);
   saveArtifacts(workspaceDir, next);
+  const scheduled = await scheduleAndSave(workspaceDir, next, scheduler);
   const moved = diff.moved.length;
   return {
     state: next,
     text: [
+      "Tell the user what changed:",
+      scheduled,
       `Replanned after ${params.event}${dishId ? ` (${dishId})` : ""}: rev ${next.revision}, 0 rule violations (checked).`,
+      serveMoved
+        ? `Serving moves to ${clockAt(next.schedule.serveAt, 0)} (was ${clockAt(state.schedule.serveAt, 0)}).`
+        : `Serving stays at ${clockAt(next.schedule.serveAt, 0)}.`,
       `${moved} step reminders moved, ${diff.cancelled.length} cancelled, ${diff.added.length} added.`,
       "",
-      ganttText(next.schedule),
-      "",
-      nextSteps(next),
+      ganttText(next.schedule, next.input),
     ].join("\n"),
   };
 }

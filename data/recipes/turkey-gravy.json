@@ -1,0 +1,22 @@
+{
+  "id": "turkey-gravy",
+  "name": "Gravy",
+  "steps": [
+    {
+      "id": "roux",
+      "label": "Cook the roux for the gravy",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 0
+    },
+    {
+      "id": "simmer",
+      "label": "Whisk in stock and simmer the gravy",
+      "minutes": 15,
+      "equipment": "burner",
+      "handsOn": false,
+      "maxHoldMinutes": 15
+    }
+  ]
+}

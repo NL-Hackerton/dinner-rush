@@ -1,4 +1,5 @@
-import { type PlanState, localClock } from "./state.ts";
+import { clockAt } from "../engine/index.ts";
+import type { PlanState } from "./state.ts";
 
 interface Row {
   clock: string;
@@ -21,7 +22,7 @@ function rowsByCook(state: PlanState): Map<string, Row[]> {
           : s.equipment;
     const list = byCook.get(cook) ?? [];
     list.push({
-      clock: localClock(state.input.serveAt, s.start),
+      clock: clockAt(state.schedule.serveAt, s.start),
       dish: names.get(s.dishId) ?? s.dishId,
       label: `${s.label} (${s.end - s.start} min)`,
       where,
@@ -32,7 +33,7 @@ function rowsByCook(state: PlanState): Map<string, Row[]> {
 }
 
 export function runSheetMarkdown(state: PlanState): string {
-  const out: string[] = [`Run sheet — ${state.input.title} (serve ${state.input.serveAt})`];
+  const out: string[] = [`Run sheet — ${state.input.title} (serve ${clockAt(state.schedule.serveAt, 0)})`];
   for (const [cook, rows] of rowsByCook(state)) {
     out.push("", `${cook}:`);
     for (const r of rows) out.push(`- ${r.clock}  ${r.dish}: ${r.label} — ${r.where}`);
@@ -53,6 +54,6 @@ export function runSheetHtml(state: PlanState): string {
     .join("\n");
   return `<!doctype html><html><head><meta charset="utf-8"><title>${escape(state.input.title)}</title>
 <style>body{font-family:system-ui,sans-serif;margin:2rem}table{border-collapse:collapse;margin-bottom:1.5rem}td,th{border:1px solid #999;padding:.3rem .6rem;text-align:left}section{page-break-inside:avoid}</style>
-</head><body><h1>${escape(state.input.title)}</h1><p>Serve at ${escape(state.input.serveAt)} · plan ${state.planId} rev ${state.revision}</p>
+</head><body><h1>${escape(state.input.title)}</h1><p>Serve at ${escape(state.schedule.serveAt)} · plan ${state.planId} rev ${state.revision}</p>
 ${sections}</body></html>`;
 }

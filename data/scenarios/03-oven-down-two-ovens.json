@@ -1,0 +1,11 @@
+{
+  "id": "03-oven-down-two-ovens",
+  "description": "One of two ovens stops working while both are in use.",
+  "menu": "medium-02",
+  "nowOffsetMinutes": -50,
+  "event": {
+    "type": "equipment_down",
+    "equipment": "oven",
+    "count": 1
+  }
+}

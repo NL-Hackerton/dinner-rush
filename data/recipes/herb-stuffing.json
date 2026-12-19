@@ -1,0 +1,39 @@
+{
+  "id": "herb-stuffing",
+  "name": "Herb stuffing",
+  "steps": [
+    {
+      "id": "chop",
+      "label": "Chop onion and celery for the stuffing",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "saute",
+      "label": "Saute the onion and celery in butter",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "mix",
+      "label": "Mix bread, vegetables and stock for the stuffing",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Bake the stuffing",
+      "minutes": 40,
+      "equipment": "oven",
+      "ovenTempC": 175,
+      "handsOn": false,
+      "maxHoldMinutes": 60
+    }
+  ]
+}

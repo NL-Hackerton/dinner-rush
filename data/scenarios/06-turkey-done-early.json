@@ -1,0 +1,11 @@
+{
+  "id": "06-turkey-done-early",
+  "description": "The turkey reaches temperature early and comes out of the oven.",
+  "menu": "easy-03",
+  "nowOffsetMinutes": -90,
+  "event": {
+    "type": "step_done",
+    "dishId": "roast-turkey",
+    "stepId": "roast"
+  }
+}

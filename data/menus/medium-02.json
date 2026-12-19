@@ -1,0 +1,164 @@
+{
+  "title": "Christmas ham dinner for 8",
+  "serveAt": "2026-12-24T18:00:00+09:00",
+  "startAt": "2026-12-24T14:00:00+09:00",
+  "kitchen": {
+    "ovens": 2,
+    "burners": 4,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "glazed-ham",
+      "name": "Glazed ham",
+      "steps": [
+        {
+          "id": "score",
+          "label": "Score the ham and make the glaze",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Put the ham in the oven",
+          "minutes": 120,
+          "equipment": "oven",
+          "ovenTempC": 160,
+          "handsOn": false,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "glaze",
+          "label": "Brush the ham with glaze",
+          "minutes": 5,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "finish",
+          "label": "Return the ham to the oven to caramelize the glaze",
+          "minutes": 20,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 30,
+          "minGapAfterMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "scalloped-potatoes",
+      "name": "Scalloped potatoes",
+      "steps": [
+        {
+          "id": "slice",
+          "label": "Slice the potatoes and layer them with cream",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the scalloped potatoes",
+          "minutes": 75,
+          "equipment": "oven",
+          "ovenTempC": 180,
+          "handsOn": false,
+          "maxHoldMinutes": 60,
+          "minGapAfterMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "green-beans",
+      "name": "Garlic green beans",
+      "steps": [
+        {
+          "id": "trim",
+          "label": "Trim the green beans",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "blanch",
+          "label": "Blanch the green beans",
+          "minutes": 5,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "saute",
+          "label": "Saute the green beans with garlic",
+          "minutes": 8,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "dinner-rolls",
+      "name": "Dinner rolls",
+      "steps": [
+        {
+          "id": "shape",
+          "label": "Shape the dinner rolls",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "rise",
+          "label": "Let the rolls rise",
+          "minutes": 60,
+          "equipment": "none",
+          "handsOn": false,
+          "maxHoldMinutes": 20
+        },
+        {
+          "id": "bake",
+          "label": "Bake the dinner rolls",
+          "minutes": 20,
+          "equipment": "oven",
+          "ovenTempC": 190,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "apple-crumble",
+      "name": "Apple crumble",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Slice the apples and rub the crumble topping",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "bake",
+          "label": "Bake the apple crumble",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 180,
+          "handsOn": false,
+          "minGapAfterMinutes": 15
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "title": "Weeknight roast chicken for 4",
+  "serveAt": "2026-12-24T18:30:00+09:00",
+  "startAt": "2026-12-24T16:00:00+09:00",
+  "kitchen": {
+    "ovens": 1,
+    "burners": 4,
+    "cooks": [
+      "Alex"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "roast-chicken",
+      "name": "Roast chicken",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Season the chicken",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "roast",
+          "label": "Put the chicken in the oven",
+          "minutes": 80,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 20,
+          "minGapAfterMinutes": 10
+        },
+        {
+          "id": "carve",
+          "label": "Carve the chicken",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "Mashed potatoes",
+      "steps": [
+        {
+          "id": "peel",
+          "label": "Peel and cube the potatoes",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "boil",
+          "label": "Boil the potatoes",
+          "minutes": 25,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 10
+        },
+        {
+          "id": "mash",
+          "label": "Mash the potatoes with butter and milk",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "green-beans",
+      "name": "Garlic green beans",
+      "steps": [
+        {
+          "id": "trim",
+          "label": "Trim the green beans",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "blanch",
+          "label": "Blanch the green beans",
+          "minutes": 5,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "saute",
+          "label": "Saute the green beans with garlic",
+          "minutes": 8,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    }
+  ]
+}

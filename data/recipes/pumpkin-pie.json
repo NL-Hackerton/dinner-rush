@@ -1,0 +1,23 @@
+{
+  "id": "pumpkin-pie",
+  "name": "Pumpkin pie",
+  "steps": [
+    {
+      "id": "fill",
+      "label": "Mix the pumpkin filling and fill the crust",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Bake the pumpkin pie",
+      "minutes": 55,
+      "equipment": "oven",
+      "ovenTempC": 175,
+      "handsOn": false,
+      "minGapAfterMinutes": 60
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "05-burners-down",
+  "description": "Two burners on the stove stop working.",
+  "menu": "medium-03",
+  "nowOffsetMinutes": -45,
+  "event": {
+    "type": "equipment_down",
+    "equipment": "burner",
+    "count": 2
+  }
+}

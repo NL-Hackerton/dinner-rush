@@ -1,0 +1,10 @@
+{
+  "id": "02-guests-late",
+  "description": "Guests will arrive 20 minutes late; serving moves back.",
+  "menu": "medium-01",
+  "nowOffsetMinutes": -90,
+  "event": {
+    "type": "serve_shift",
+    "minutes": 20
+  }
+}

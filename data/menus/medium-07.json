@@ -1,0 +1,154 @@
+{
+  "title": "Ham buffet for 12",
+  "serveAt": "2026-12-24T18:00:00+09:00",
+  "startAt": "2026-12-24T14:30:00+09:00",
+  "kitchen": {
+    "ovens": 2,
+    "burners": 2,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "glazed-ham",
+      "name": "Glazed ham",
+      "steps": [
+        {
+          "id": "score",
+          "label": "Score the ham and make the glaze",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Put the ham in the oven",
+          "minutes": 120,
+          "equipment": "oven",
+          "ovenTempC": 160,
+          "handsOn": false,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "glaze",
+          "label": "Brush the ham with glaze",
+          "minutes": 5,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "finish",
+          "label": "Return the ham to the oven to caramelize the glaze",
+          "minutes": 20,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 30,
+          "minGapAfterMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "mac-and-cheese",
+      "name": "Mac and cheese",
+      "steps": [
+        {
+          "id": "boil",
+          "label": "Boil the macaroni",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        },
+        {
+          "id": "sauce",
+          "label": "Make the cheese sauce and stir in the macaroni",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 15
+        },
+        {
+          "id": "bake",
+          "label": "Bake the mac and cheese",
+          "minutes": 25,
+          "equipment": "oven",
+          "ovenTempC": 190,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "glazed-carrots",
+      "name": "Glazed carrots",
+      "steps": [
+        {
+          "id": "peel",
+          "label": "Peel and slice the carrots",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "glaze",
+          "label": "Simmer the carrots with butter and honey",
+          "minutes": 20,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "brussels-sprouts",
+      "name": "Roasted Brussels sprouts",
+      "steps": [
+        {
+          "id": "halve",
+          "label": "Trim and halve the Brussels sprouts",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "roast",
+          "label": "Roast the Brussels sprouts",
+          "minutes": 25,
+          "equipment": "oven",
+          "ovenTempC": 220,
+          "handsOn": false,
+          "maxHoldMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "garden-salad",
+      "name": "Garden salad",
+      "steps": [
+        {
+          "id": "chop",
+          "label": "Wash and chop the salad vegetables",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "toss",
+          "label": "Dress and toss the salad",
+          "minutes": 5,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    }
+  ]
+}

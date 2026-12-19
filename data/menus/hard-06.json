@@ -1,0 +1,190 @@
+{
+  "title": "Seafood and sides dinner for 8",
+  "serveAt": "2026-12-24T19:00:00+09:00",
+  "startAt": "2026-12-24T15:30:00+09:00",
+  "kitchen": {
+    "ovens": 1,
+    "burners": 4,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "baked-salmon",
+      "name": "Baked salmon",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Season the salmon fillets",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the salmon",
+          "minutes": 15,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 5
+        }
+      ]
+    },
+    {
+      "id": "scalloped-potatoes",
+      "name": "Scalloped potatoes",
+      "steps": [
+        {
+          "id": "slice",
+          "label": "Slice the potatoes and layer them with cream",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the scalloped potatoes",
+          "minutes": 75,
+          "equipment": "oven",
+          "ovenTempC": 180,
+          "handsOn": false,
+          "maxHoldMinutes": 60,
+          "minGapAfterMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "roasted-vegetables",
+      "name": "Roasted root vegetables",
+      "steps": [
+        {
+          "id": "cut",
+          "label": "Peel and cut the root vegetables",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "roast",
+          "label": "Roast the root vegetables",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 220,
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "apple-crumble",
+      "name": "Apple crumble",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Slice the apples and rub the crumble topping",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "bake",
+          "label": "Bake the apple crumble",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 180,
+          "handsOn": false,
+          "minGapAfterMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "squash-soup",
+      "name": "Butternut squash soup",
+      "steps": [
+        {
+          "id": "chop",
+          "label": "Peel and chop the squash",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "simmer",
+          "label": "Simmer the squash with stock",
+          "minutes": 30,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "blend",
+          "label": "Blend the soup and keep it warm",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 20
+        }
+      ]
+    },
+    {
+      "id": "glazed-carrots",
+      "name": "Glazed carrots",
+      "steps": [
+        {
+          "id": "peel",
+          "label": "Peel and slice the carrots",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "glaze",
+          "label": "Simmer the carrots with butter and honey",
+          "minutes": 20,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "green-beans",
+      "name": "Garlic green beans",
+      "steps": [
+        {
+          "id": "trim",
+          "label": "Trim the green beans",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "blanch",
+          "label": "Blanch the green beans",
+          "minutes": 5,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "saute",
+          "label": "Saute the green beans with garlic",
+          "minutes": 8,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    }
+  ]
+}

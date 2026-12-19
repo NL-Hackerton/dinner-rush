@@ -1,0 +1,11 @@
+{
+  "id": "01-turkey-late",
+  "description": "The turkey is running 30 minutes late while it roasts.",
+  "menu": "medium-01",
+  "nowOffsetMinutes": -120,
+  "event": {
+    "type": "delay",
+    "dishId": "roast-turkey",
+    "minutes": 30
+  }
+}

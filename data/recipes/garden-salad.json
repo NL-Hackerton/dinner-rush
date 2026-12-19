@@ -1,0 +1,22 @@
+{
+  "id": "garden-salad",
+  "name": "Garden salad",
+  "steps": [
+    {
+      "id": "chop",
+      "label": "Wash and chop the salad vegetables",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "toss",
+      "label": "Dress and toss the salad",
+      "minutes": 5,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 10
+    }
+  ]
+}

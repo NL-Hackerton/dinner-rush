@@ -1,0 +1,215 @@
+{
+  "title": "Full Christmas dinner for 10",
+  "serveAt": "2026-12-24T18:00:00+09:00",
+  "startAt": "2026-12-24T12:30:00+09:00",
+  "kitchen": {
+    "ovens": 1,
+    "burners": 4,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "roast-turkey",
+      "name": "Roast turkey",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Season and truss the turkey",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "roast",
+          "label": "Put the turkey in the oven",
+          "minutes": 210,
+          "equipment": "oven",
+          "ovenTempC": 175,
+          "handsOn": false,
+          "maxHoldMinutes": 45,
+          "minGapAfterMinutes": 30
+        },
+        {
+          "id": "carve",
+          "label": "Carve the turkey",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "herb-stuffing",
+      "name": "Herb stuffing",
+      "steps": [
+        {
+          "id": "chop",
+          "label": "Chop onion and celery for the stuffing",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "saute",
+          "label": "Saute the onion and celery in butter",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "mix",
+          "label": "Mix bread, vegetables and stock for the stuffing",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the stuffing",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 175,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "Mashed potatoes",
+      "steps": [
+        {
+          "id": "peel",
+          "label": "Peel and cube the potatoes",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "boil",
+          "label": "Boil the potatoes",
+          "minutes": 25,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 10
+        },
+        {
+          "id": "mash",
+          "label": "Mash the potatoes with butter and milk",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "turkey-gravy",
+      "name": "Gravy",
+      "steps": [
+        {
+          "id": "roux",
+          "label": "Cook the roux for the gravy",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "simmer",
+          "label": "Whisk in stock and simmer the gravy",
+          "minutes": 15,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "roasted-vegetables",
+      "name": "Roasted root vegetables",
+      "steps": [
+        {
+          "id": "cut",
+          "label": "Peel and cut the root vegetables",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "roast",
+          "label": "Roast the root vegetables",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 220,
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "dinner-rolls",
+      "name": "Dinner rolls",
+      "steps": [
+        {
+          "id": "shape",
+          "label": "Shape the dinner rolls",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "rise",
+          "label": "Let the rolls rise",
+          "minutes": 60,
+          "equipment": "none",
+          "handsOn": false,
+          "maxHoldMinutes": 20
+        },
+        {
+          "id": "bake",
+          "label": "Bake the dinner rolls",
+          "minutes": 20,
+          "equipment": "oven",
+          "ovenTempC": 190,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-pie",
+      "name": "Pumpkin pie",
+      "steps": [
+        {
+          "id": "fill",
+          "label": "Mix the pumpkin filling and fill the crust",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the pumpkin pie",
+          "minutes": 55,
+          "equipment": "oven",
+          "ovenTempC": 175,
+          "handsOn": false,
+          "minGapAfterMinutes": 60
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "mashed-potatoes",
+  "name": "Mashed potatoes",
+  "steps": [
+    {
+      "id": "peel",
+      "label": "Peel and cube the potatoes",
+      "minutes": 20,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "boil",
+      "label": "Boil the potatoes",
+      "minutes": 25,
+      "equipment": "burner",
+      "handsOn": false,
+      "maxHoldMinutes": 10
+    },
+    {
+      "id": "mash",
+      "label": "Mash the potatoes with butter and milk",
+      "minutes": 10,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    }
+  ]
+}

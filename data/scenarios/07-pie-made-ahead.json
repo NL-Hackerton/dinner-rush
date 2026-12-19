@@ -1,0 +1,11 @@
+{
+  "id": "07-pie-made-ahead",
+  "description": "The pumpkin pie was baked ahead of time.",
+  "menu": "medium-06",
+  "nowOffsetMinutes": -200,
+  "event": {
+    "type": "step_done",
+    "dishId": "pumpkin-pie",
+    "stepId": "bake"
+  }
+}

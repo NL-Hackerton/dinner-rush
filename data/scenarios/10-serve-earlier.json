@@ -1,0 +1,10 @@
+{
+  "id": "10-serve-earlier",
+  "description": "Guests want to eat 15 minutes earlier.",
+  "menu": "easy-05",
+  "nowOffsetMinutes": -60,
+  "event": {
+    "type": "serve_shift",
+    "minutes": -15
+  }
+}

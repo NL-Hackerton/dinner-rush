@@ -1,0 +1,30 @@
+{
+  "id": "squash-soup",
+  "name": "Butternut squash soup",
+  "steps": [
+    {
+      "id": "chop",
+      "label": "Peel and chop the squash",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 60
+    },
+    {
+      "id": "simmer",
+      "label": "Simmer the squash with stock",
+      "minutes": 30,
+      "equipment": "burner",
+      "handsOn": false,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "blend",
+      "label": "Blend the soup and keep it warm",
+      "minutes": 10,
+      "equipment": "burner",
+      "handsOn": true,
+      "maxHoldMinutes": 20
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "title": "Thanksgiving-style dinner for 10",
+  "serveAt": "2026-12-24T17:00:00+09:00",
+  "startAt": "2026-12-24T10:30:00+09:00",
+  "kitchen": {
+    "ovens": 2,
+    "burners": 4,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "roast-turkey",
+      "name": "Roast turkey",
+      "steps": [
+        {
+          "id": "prep",
+          "label": "Season and truss the turkey",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "roast",
+          "label": "Put the turkey in the oven",
+          "minutes": 210,
+          "equipment": "oven",
+          "ovenTempC": 175,
+          "handsOn": false,
+          "maxHoldMinutes": 45,
+          "minGapAfterMinutes": 30
+        },
+        {
+          "id": "carve",
+          "label": "Carve the turkey",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "sweet-potato-casserole",
+      "name": "Sweet potato casserole",
+      "steps": [
+        {
+          "id": "boil",
+          "label": "Boil the sweet potatoes",
+          "minutes": 25,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "mash",
+          "label": "Mash the sweet potatoes and add the pecan topping",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the sweet potato casserole",
+          "minutes": 30,
+          "equipment": "oven",
+          "ovenTempC": 180,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "cranberry-sauce",
+      "name": "Cranberry sauce",
+      "steps": [
+        {
+          "id": "simmer",
+          "label": "Simmer the cranberries with sugar and orange",
+          "minutes": 15,
+          "equipment": "burner",
+          "handsOn": false,
+          "minGapAfterMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "dinner-rolls",
+      "name": "Dinner rolls",
+      "steps": [
+        {
+          "id": "shape",
+          "label": "Shape the dinner rolls",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "rise",
+          "label": "Let the rolls rise",
+          "minutes": 60,
+          "equipment": "none",
+          "handsOn": false,
+          "maxHoldMinutes": 20
+        },
+        {
+          "id": "bake",
+          "label": "Bake the dinner rolls",
+          "minutes": 20,
+          "equipment": "oven",
+          "ovenTempC": 190,
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-pie",
+      "name": "Pumpkin pie",
+      "steps": [
+        {
+          "id": "fill",
+          "label": "Mix the pumpkin filling and fill the crust",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 30
+        },
+        {
+          "id": "bake",
+          "label": "Bake the pumpkin pie",
+          "minutes": 55,
+          "equipment": "oven",
+          "ovenTempC": 175,
+          "handsOn": false,
+          "minGapAfterMinutes": 60
+        }
+      ]
+    }
+  ]
+}

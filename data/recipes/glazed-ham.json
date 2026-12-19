@@ -1,0 +1,41 @@
+{
+  "id": "glazed-ham",
+  "name": "Glazed ham",
+  "steps": [
+    {
+      "id": "score",
+      "label": "Score the ham and make the glaze",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Put the ham in the oven",
+      "minutes": 120,
+      "equipment": "oven",
+      "ovenTempC": 160,
+      "handsOn": false,
+      "maxHoldMinutes": 0
+    },
+    {
+      "id": "glaze",
+      "label": "Brush the ham with glaze",
+      "minutes": 5,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 0
+    },
+    {
+      "id": "finish",
+      "label": "Return the ham to the oven to caramelize the glaze",
+      "minutes": 20,
+      "equipment": "oven",
+      "ovenTempC": 200,
+      "handsOn": false,
+      "maxHoldMinutes": 30,
+      "minGapAfterMinutes": 15
+    }
+  ]
+}

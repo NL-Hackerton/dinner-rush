@@ -1,0 +1,12 @@
+{
+  "id": "04-rolls-late-start",
+  "description": "The cook starts shaping the dinner rolls 15 minutes late.",
+  "menu": "hard-01",
+  "nowOffsetMinutes": -150,
+  "event": {
+    "type": "delay",
+    "dishId": "dinner-rolls",
+    "stepId": "shape",
+    "minutes": 15
+  }
+}

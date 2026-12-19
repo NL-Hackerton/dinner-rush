@@ -1,0 +1,31 @@
+{
+  "id": "sweet-potato-casserole",
+  "name": "Sweet potato casserole",
+  "steps": [
+    {
+      "id": "boil",
+      "label": "Boil the sweet potatoes",
+      "minutes": 25,
+      "equipment": "burner",
+      "handsOn": false,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "mash",
+      "label": "Mash the sweet potatoes and add the pecan topping",
+      "minutes": 15,
+      "equipment": "counter",
+      "handsOn": true,
+      "maxHoldMinutes": 30
+    },
+    {
+      "id": "bake",
+      "label": "Bake the sweet potato casserole",
+      "minutes": 30,
+      "equipment": "oven",
+      "ovenTempC": 180,
+      "handsOn": false,
+      "maxHoldMinutes": 60
+    }
+  ]
+}

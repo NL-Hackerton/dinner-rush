@@ -1,0 +1,11 @@
+{
+  "id": "08-big-turkey-delay",
+  "description": "The large turkey needs 45 more minutes in the oven.",
+  "menu": "hard-04",
+  "nowOffsetMinutes": -150,
+  "event": {
+    "type": "delay",
+    "dishId": "roast-turkey",
+    "minutes": 45
+  }
+}

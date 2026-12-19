@@ -1,0 +1,153 @@
+{
+  "title": "Roast beef dinner for 6",
+  "serveAt": "2026-12-24T18:00:00+09:00",
+  "startAt": "2026-12-24T15:00:00+09:00",
+  "kitchen": {
+    "ovens": 2,
+    "burners": 4,
+    "cooks": [
+      "Alex",
+      "Sam"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "roast-beef",
+      "name": "Roast beef",
+      "steps": [
+        {
+          "id": "season",
+          "label": "Season the beef roast",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "sear",
+          "label": "Sear the beef roast on all sides",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        },
+        {
+          "id": "roast",
+          "label": "Put the beef roast in the oven",
+          "minutes": 75,
+          "equipment": "oven",
+          "ovenTempC": 200,
+          "handsOn": false,
+          "maxHoldMinutes": 20,
+          "minGapAfterMinutes": 20
+        },
+        {
+          "id": "slice",
+          "label": "Slice the roast beef",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 10
+        }
+      ]
+    },
+    {
+      "id": "yorkshire-puddings",
+      "name": "Yorkshire puddings",
+      "steps": [
+        {
+          "id": "batter",
+          "label": "Whisk the Yorkshire pudding batter",
+          "minutes": 10,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "rest",
+          "label": "Rest the Yorkshire pudding batter",
+          "minutes": 30,
+          "equipment": "none",
+          "handsOn": false,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "bake",
+          "label": "Bake the Yorkshire puddings",
+          "minutes": 25,
+          "equipment": "oven",
+          "ovenTempC": 220,
+          "handsOn": false,
+          "maxHoldMinutes": 5
+        }
+      ]
+    },
+    {
+      "id": "roasted-vegetables",
+      "name": "Roasted root vegetables",
+      "steps": [
+        {
+          "id": "cut",
+          "label": "Peel and cut the root vegetables",
+          "minutes": 20,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 60
+        },
+        {
+          "id": "roast",
+          "label": "Roast the root vegetables",
+          "minutes": 40,
+          "equipment": "oven",
+          "ovenTempC": 220,
+          "handsOn": false,
+          "maxHoldMinutes": 30
+        }
+      ]
+    },
+    {
+      "id": "glazed-carrots",
+      "name": "Glazed carrots",
+      "steps": [
+        {
+          "id": "peel",
+          "label": "Peel and slice the carrots",
+          "minutes": 15,
+          "equipment": "counter",
+          "handsOn": true,
+          "maxHoldMinutes": 120
+        },
+        {
+          "id": "glaze",
+          "label": "Simmer the carrots with butter and honey",
+          "minutes": 20,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        }
+      ]
+    },
+    {
+      "id": "turkey-gravy",
+      "name": "Gravy",
+      "steps": [
+        {
+          "id": "roux",
+          "label": "Cook the roux for the gravy",
+          "minutes": 10,
+          "equipment": "burner",
+          "handsOn": true,
+          "maxHoldMinutes": 0
+        },
+        {
+          "id": "simmer",
+          "label": "Whisk in stock and simmer the gravy",
+          "minutes": 15,
+          "equipment": "burner",
+          "handsOn": false,
+          "maxHoldMinutes": 15
+        }
+      ]
+    }
+  ]
+}

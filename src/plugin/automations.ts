@@ -56,6 +56,17 @@ export function jobArgs(spec: JobSpec, plan: Pick<PlanState, "agentId" | "sessio
   };
 }
 
+// Words that describe how a dish is cooked rather than what it is; they alone do not identify a dish.
+const GENERIC_WORDS = new Set(["roast", "roasted", "baked", "mashed", "fried", "steamed", "grilled", "glazed", "garlic", "herb", "herbed", "green", "sauce", "with", "fresh", "homemade", "honey", "classic", "slow", "quick", "warm", "spicy", "sweet", "dinner", "simple", "easy"]);
+
+/** True when the text names the dish: its full name, its id, or a distinctive word of its name ("turkey" for "Roast turkey"). */
+function mentionsDish(text: string, dish: { id: string; name: string }): boolean {
+  const name = dish.name.toLowerCase();
+  if (text.includes(name) || text.includes(dish.id.replace(/-/g, " "))) return true;
+  const words = name.split(/[^a-z]+/).filter((w) => w.length >= 4 && !GENERIC_WORDS.has(w));
+  return words.some((w) => new RegExp(`\\b${w}\\b`).test(text));
+}
+
 export type GuardDecision = { kind: "allow" } | { kind: "block"; note: string };
 
 const READ_ONLY_ACTIONS: Record<string, true> = { list: true, get: true, runs: true, status: true, show: true };
@@ -82,7 +93,7 @@ export function guardAutomationsCall(params: Record<string, unknown>, plan: Plan
   // While a plan has reminders pending, a hand-made reminder about one of its dishes would duplicate or contradict them.
   const pending = plan?.jobs.some((j) => j.jobId && Date.parse(j.reminder.at) > now) ?? false;
   const about = `${name} ${payloadText} ${names.join(" ")}`.toLowerCase();
-  const dish = pending ? plan!.input.dishes.find((d) => about.includes(d.name.toLowerCase()) || about.includes(d.id.replace(/-/g, " "))) : undefined;
+  const dish = pending ? plan!.input.dishes.find((d) => mentionsDish(about, d)) : undefined;
   if ((action === "add" || action === "plan") && (createsOurs || dish)) {
     return {
       kind: "block",

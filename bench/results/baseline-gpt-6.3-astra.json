@@ -204,9 +204,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -221,9 +219,7 @@
         "servedLateMinutes": 20
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -238,9 +234,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -255,9 +249,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -272,9 +264,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -289,9 +279,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -306,9 +294,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -323,9 +309,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -340,9 +324,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
@@ -357,9 +339,7 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": false,
-        "correct": false,
-        "violations": null,
+        "notMeasured": true,
         "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     }

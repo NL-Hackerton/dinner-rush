@@ -16,26 +16,15 @@ It runs fully local with a 4B model (`qwen3:4b-instruct` on Ollama). No API key 
 | `before_agent_reply` hook (cron trigger) | When a reminder fires, the plugin answers with the planned text; no model call | Each reminder costs a model turn and can be reworded wrongly |
 | `before_tool_call` hook on `automations` | Blocks the agent from creating, editing or deleting Dinner Rush reminders itself, or copying them by hand | Hand-made reminders drift from the checked plan |
 | Agent workspace state | `dinner-rush/plan.json`, `kitchen.json`, printable run sheet and Gantt SVG | Kitchen setup must be repeated; replans have nothing to start from |
-| Channels / Control UI / TUI | The same conversation on WebChat, the terminal UI, or any connected chat app | — |
+| Sessions | Reminders are posted back to the conversation that made the plan (tested in the TUI; WebChat and chat channels use the same session routing but were not tested) | — |
 
 The language model decides what the user means: which dishes, which serve time, which event ("running late", "oven died", "guests are late"). The tools and hooks guarantee that every schedule and every reminder obeys the kitchen rules.
 
-```mermaid
-flowchart LR
-  U[User in WebChat / TUI / chat app] -->|"Christmas dinner at 18:00 ..."| A[OpenClaw agent + dinner-rush skill]
-  A -->|dinner_plan| P[Planner + checker]
-  P -->|0-violation schedule| S[(workspace: plan.json, run sheet, Gantt)]
-  P -->|save / delete jobs| C[OpenClaw automations]
-  C -->|reminder fires| H[before_agent_reply hook]
-  H -->|"Reminder 13:45 — put the turkey in (175°C)"| U
-  A -.->|automations add/remove dr-*| G[before_tool_call guard]
-  G -.->|blocked| A
-  U -->|"turkey is 30 min late"| A -->|dinner_replan| P
-```
+![Dinner Rush inside OpenClaw](docs/img/architecture.png)
 
 ## Quick start
 
-Requirements: Node 24.16+ or 26.1+, [OpenClaw 2026.12.15](https://docs.openclaw.ai/start/getting-started), and a model. The commands below use [Ollama](https://ollama.com) with `qwen3:4b-instruct`; any OpenClaw model provider works.
+Dinner Rush is installed from this repository (it is not published on ClawHub). Requirements: Node 24.16+ or 26.1+, [OpenClaw 2026.12.15](https://docs.openclaw.ai/start/getting-started), and a model. The commands below use [Ollama](https://ollama.com) with `qwen3:4b-instruct`; any OpenClaw model provider works.
 
 ```bash
 # 1. OpenClaw with a local model

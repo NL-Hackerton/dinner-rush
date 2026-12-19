@@ -139,8 +139,9 @@ for (const { id, input } of menus) {
       } catch {
         // Keep only the reason, not local paths from the tool's output.
         const reason = ((err as Error).message.match(/ERROR: ([^\n]+)/)?.[1] ?? (err as Error).message.split("\n")[0]).replace(/\/Users\/[^\s`'"]+/g, "<path>");
-        row[variant] = { parsed: false, correct: false, violations: null, error: reason };
-        console.log(`${id} ${variant}: request failed -> wrong`);
+        // A failed request (usage limit, network) is not an answer: it is left out of the score.
+        row[variant] = { notMeasured: true, error: reason };
+        console.log(`${id} ${variant}: request failed -> not measured`);
         continue;
       }
     }
@@ -173,8 +174,10 @@ if (only && existsSync(file)) {
 }
 writeFileSync(file, JSON.stringify({ model, generatedAt: new Date().toISOString(), variants, rows }, null, 2));
 for (const variant of variants) {
-  const wrong = rows.filter((r) => !(r[variant] as { correct: boolean }).correct).length;
-  console.log(`${variant}: ${wrong}/${rows.length} menus answered wrongly (rule violations, unparseable, or a wrong "impossible")`);
+  const measured = rows.filter((r) => !(r[variant] as { notMeasured?: boolean }).notMeasured);
+  const wrong = measured.filter((r) => !(r[variant] as { correct: boolean }).correct).length;
+  const missing = rows.length - measured.length;
+  console.log(`${variant}: ${wrong}/${measured.length} measured menus answered wrongly (rule violations, unparseable, or a wrong "impossible")${missing ? `; ${missing} not measured` : ""}`);
 }
 console.log(`Dinner Rush: ${rows.filter((r) => !(r.dinnerRush as { correct: boolean }).correct).length}/${rows.length} menus answered wrongly`);
 console.log(`Wrote ${relative(root, file)}`);

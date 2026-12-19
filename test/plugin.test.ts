@@ -264,6 +264,9 @@ describe("review regressions", () => {
     // A hand-made reminder about a dish of the active plan would duplicate the saved ones.
     assert.equal(guardAutomationsCall({ action: "plan", names: ["Dinner Reminder - Roast Turkey"] }, plan, NOW.getTime()).kind, "block");
     assert.equal(guardAutomationsCall({ action: "add", job: { name: "Call grandma" } }, plan, NOW.getTime()).kind, "allow");
+    // A distinctive word of the dish name is enough; cooking words alone are not.
+    assert.equal(guardAutomationsCall({ action: "add", job: { name: "Baste", payload: { kind: "agentTurn", message: "Baste the turkey" } } }, plan, NOW.getTime()).kind, "block");
+    assert.equal(guardAutomationsCall({ action: "add", job: { name: "Roast marshmallows for the kids" } }, plan, NOW.getTime()).kind, "allow");
   });
 });
 

@@ -105,7 +105,7 @@ To get reminders on your phone, connect a chat channel to OpenClaw (for example 
 Paste a recipe and the agent calls `dinner_recipe_add` with one line per step:
 
 ```text
-Roast the turkey; 3h 30m; oven 165C; hands-off; rest 30
+Roast the turkey; 3h 30m; oven 175C; hands-off; rest 30
 Boil the potatoes; 25 min; pot
 ```
 

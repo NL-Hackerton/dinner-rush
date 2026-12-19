@@ -14,7 +14,7 @@ Scheduling and reminders are handled by the Dinner Rush tools. Never invent cook
 You need: the dishes, the serve time, and the kitchen (ovens, burners, names of the cooks).
 
 - Call `dinner_recipes` to see known recipe ids. Map each dish the user names to an id.
-- If a dish is not known and the user pasted a recipe, call `dinner_recipe_add` with the dish name and one step line per step, for example `"Roast the turkey; 3h; oven 175C; hands-off; rest 30"`. Show the parsed steps and ask the user to confirm before planning.
+- If a dish is not known and the user pasted a recipe, call `dinner_recipe_add` with the dish name and one step line per step, for example `"Roast the turkey; 3h 30m; oven 175C; hands-off; rest 30"`. Show the parsed steps and ask the user to confirm before planning.
 - The kitchen is remembered from the last plan. Only ask for ovens, burners or cooks if `dinner_plan` asks for them.
 
 ## 2. Plan

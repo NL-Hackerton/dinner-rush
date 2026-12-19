@@ -31,7 +31,7 @@
       },
       "sessionTarget": {
         "type": "string",
-        "description": "Automation session target for reminders. Default \"main\"."
+        "description": "Automation session target for reminders (\"main\" or \"session:<key>\"). Default: the conversation that made the plan."
       },
       "timeZone": {
         "type": "string",

@@ -66,7 +66,7 @@ Expected answer (abridged):
 ```text
 Plan 0ba9ec rev 1: serve at 18:00. Start cooking 275 minutes before serving (13:25).
 17 steps, 0 rule violations (checked).
-Reminders: 8 saved in OpenClaw automations. First: 13:25 kitchen time.
+Reminders: 17 saved in OpenClaw automations. First: 13:25 kitchen time.
 
                           14:00   15:00   16:00   17:00
 Roast turkey        CCCCOOOOOOOOOOOOOOOOOOOOOOOOOOOO....CC|
@@ -78,14 +78,16 @@ Pumpkin pie         ....................CCOOOOOOOO........|
 O oven  B burner  C counter  . idle  | serve
 ```
 
-`openclaw automations list` now shows eight `dr-…` jobs. Later in the day:
+`openclaw automations list` now shows seventeen `dr-…` jobs, one per reminder (steps that start together share one). Later in the day:
 
 ```text
 > The turkey is running 30 minutes late.
-Reminders: 8 saved in OpenClaw automations, 8 outdated removed.
+Reminders: 15 saved in OpenClaw automations, 15 outdated removed.
 Replanned after delay (roast-turkey): rev 2, 0 rule violations (checked).
 Serving moves to 18:30 (was 18:00).
 ```
+
+Reminders that already fired are not touched, so the counts after a replan depend on the time of day.
 
 ### Settings
 
@@ -131,13 +133,15 @@ All numbers come from the scripts in `bench/`; raw results are in `bench/results
 | `gpt-6.3-astra` via Codex CLI, plain prompt | FRONTIER_LINE |
 | Dinner Rush planner | 0 / 20 |
 
-The 4B model declared most menus impossible; the three it got right are the three menus that really are impossible as asked. A frontier model handles the scheduling well. Dinner Rush's value is that the guarantee does not depend on the model: a 4B local model only has to pick the dishes and the serve time.
+With both prompts the 4B model declared all 20 menus impossible; it is "right" only on the three menus that really are impossible as asked. A frontier model handles the scheduling well. Dinner Rush's value is that the guarantee does not depend on the model: a 4B local model only has to pick the dishes and the serve time.
 
 **End-to-end flow** (`bench/flow.ts`). Through a running Gateway with `qwen3:4b-instruct`: a fresh chat asks for one of five menus in plain English, then reports a 20-minute delay. A run counts only if the plan has 0 violations, every reminder exists in OpenClaw automations, and after the delay the plan revision advanced and the automations match it.
 
 | Runs completed | Median plan turn | Median replan turn | Slowest turn |
 |---|---|---|---|
 | 15 / 15 | 19 s | 17 s | 34 s |
+
+**Replanning** (`bench/scenarios.ts`). Ten scripted events in `data/scenarios/` applied mid-cook: 10/10 replans have 0 rule violations and keep every step that already started; requests that cannot be met (serving earlier, a hotter oven while it is busy) report why and the earliest workable time.
 
 **Pasted recipes** (`bench/recipes.ts`). Ten recipes written as prose, turned into `dinner_recipe_add` arguments by `qwen3:4b-instruct` and parsed by the plugin: 10/10 parsed, 8/10 with the exact step structure, durations and equipment, 7/10 with every oven temperature right. A first run parsed only 6/10 because the model wrote resting as a separate step; the parser now folds stand-alone rest lines into the previous step.
 

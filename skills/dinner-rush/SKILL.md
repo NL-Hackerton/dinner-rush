@@ -40,4 +40,5 @@ When the user reports a change, call `dinner_replan`:
 ## Rules
 
 - Times, temperatures, assignments and reminders come only from the tools.
-- Keep replies short: the cooks are busy.
+- Keep replies short: the cooks are busy. After `dinner_plan` or `dinner_replan`, show the tool's summary and chart as returned and add at most two sentences; do not rewrite the steps in your own words.
+- Reminders belong to the plan. If the user wants a reminder changed or added for a planned dish, change the plan with `dinner_replan` instead of using the `automations` tool.

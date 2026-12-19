@@ -9,7 +9,7 @@ instead of asking the model to call the `automations` tool itself.
 `dinner_plan` returned the exact calls to make (`{"action":"plan","names":[...]}` followed by one
 `{"action":"add","position":N,"job":{...}}` per reminder).
 
-Observed tool calls (abridged from the session transcript):
+Observed tool calls (abridged by hand from the session transcript; the full transcripts are not published because they contain local paths and session keys):
 
 ```text
 CALL automations {"action":"plan","names":["dr-485c8f-r1-1", ... ,"dr-485c8f-r1-8"]}        -> ok
@@ -39,8 +39,9 @@ creates, edits or deletes a Dinner Rush reminder. Same model, same request:
 ```text
 CALL dinner_plan {"dishes":["roast-turkey","stuffing","mashed-potatoes","green-beans","gravy","pumpkin-pie"],
                   "serveAt":"18:00","ovens":1,"burners":4,"cooks":["Alex","Sam"]}
-RESULT ... Reminders: 8 saved in OpenClaw automations. First: 13:25 kitchen time ...
+RESULT ... Reminders: 17 saved in OpenClaw automations. First: 13:25 kitchen time ...
 ```
 
-Turn time: 10 s. `openclaw automations list` shows all 8 `dr-…` jobs. A follow-up
-"The turkey is running 30 minutes late" → `dinner_replan` → "8 saved, 8 outdated removed".
+Turn time: 13–34 s, median 19 s over 15 runs (`bench/results/flow-dinner.json`). `openclaw automations list` shows all 17 `dr-…` jobs.
+A follow-up "The turkey is running 30 minutes late" → `dinner_replan` → "15 saved, 15 outdated removed"
+(reminders that already fired stay as they were).

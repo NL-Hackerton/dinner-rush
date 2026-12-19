@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-19T10:24:55.954Z",
+  "rows": [
+    {
+      "id": "01-turkey-late",
+      "description": "The turkey is running 30 minutes late while it roasts.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 30,
+      "stepsMoved": 14,
+      "steps": 17,
+      "note": "Roast turkey cannot be ready at 18:00: there is not enough time left before serving. Earliest feasible serve time is 18:30 (+30 min)."
+    },
+    {
+      "id": "02-guests-late",
+      "description": "Guests will arrive 20 minutes late; serving moves back.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 20,
+      "stepsMoved": 13,
+      "steps": 17
+    },
+    {
+      "id": "03-oven-down-two-ovens",
+      "description": "One of two ovens stops working while both are in use.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 20,
+      "stepsMoved": 7,
+      "steps": 15,
+      "note": "Glazed ham cannot be ready at 18:00: every oven is full at the time it needs one. Earliest feasible serve time is 18:20 (+20 min)."
+    },
+    {
+      "id": "04-rolls-late-start",
+      "description": "The cook starts shaping the dinner rolls 15 minutes late.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 0,
+      "stepsMoved": 5,
+      "steps": 19
+    },
+    {
+      "id": "05-burners-down",
+      "description": "Two burners on the stove stop working.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 0,
+      "stepsMoved": 0,
+      "steps": 13
+    },
+    {
+      "id": "06-turkey-done-early",
+      "description": "The turkey reaches temperature early and comes out of the oven.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 0,
+      "stepsMoved": 0,
+      "steps": 9
+    },
+    {
+      "id": "07-pie-made-ahead",
+      "description": "The pumpkin pie was baked ahead of time.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 0,
+      "stepsMoved": 0,
+      "steps": 10
+    },
+    {
+      "id": "08-big-turkey-delay",
+      "description": "The large turkey needs 45 more minutes in the oven.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 45,
+      "stepsMoved": 20,
+      "steps": 23,
+      "note": "Roast turkey cannot be ready at 18:00: there is not enough time left before serving. Earliest feasible serve time is 18:45 (+45 min)."
+    },
+    {
+      "id": "09-oven-down-busy",
+      "description": "One of two ovens fails while the turkey and the pie share the other oven.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 5,
+      "stepsMoved": 8,
+      "steps": 12,
+      "note": "Dinner rolls cannot be ready at 17:00: it needs the oven at 190°C while the oven is in use at 175°C. Earliest feasible serve time is 17:05 (+5 min)."
+    },
+    {
+      "id": "10-serve-earlier",
+      "description": "Guests want to eat 15 minutes earlier.",
+      "feasible": true,
+      "violations": 0,
+      "serveShiftMinutes": 0,
+      "stepsMoved": 0,
+      "steps": 9,
+      "note": "Yorkshire puddings cannot be ready at 12:45: there is not enough time left before serving. Earliest feasible serve time is 13:00 (+15 min)."
+    }
+  ]
+}

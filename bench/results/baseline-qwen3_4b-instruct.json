@@ -1,0 +1,689 @@
+{
+  "model": "qwen3:4b-instruct",
+  "generatedAt": "2026-12-19T08:43:58.710Z",
+  "variants": [
+    "plain",
+    "stepwise"
+  ],
+  "rows": [
+    {
+      "menu": "easy-01",
+      "dishes": 3,
+      "steps": 9,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 8,
+        "kinds": {
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "hold_exceeded": 3,
+          "duration_mismatch": 1,
+          "cook_overbooked": 2
+        },
+        "seconds": 7
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 9,
+        "kinds": {
+          "hold_exceeded": 3,
+          "missing_step": 1,
+          "late_for_serving": 1,
+          "cook_overbooked": 4
+        },
+        "seconds": 7
+      }
+    },
+    {
+      "menu": "easy-02",
+      "dishes": 3,
+      "steps": 7,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 13,
+        "kinds": {
+          "before_start": 6,
+          "missing_step": 1,
+          "hold_exceeded": 2,
+          "cook_overbooked": 4
+        },
+        "seconds": 5
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 14,
+        "kinds": {
+          "before_start": 7,
+          "hold_exceeded": 3,
+          "cook_overbooked": 4
+        },
+        "seconds": 5
+      }
+    },
+    {
+      "menu": "easy-03",
+      "dishes": 3,
+      "steps": 9,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 9,
+        "kinds": {
+          "duration_mismatch": 2,
+          "hold_exceeded": 1,
+          "rest_gap_short": 2,
+          "late_for_serving": 1,
+          "cook_overbooked": 3
+        },
+        "seconds": 7
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 7,
+        "kinds": {
+          "missing_step": 2,
+          "hold_exceeded": 1,
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "cook_overbooked": 2
+        },
+        "seconds": 6
+      }
+    },
+    {
+      "menu": "easy-04",
+      "dishes": 4,
+      "steps": 10,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 14,
+        "kinds": {
+          "duration_mismatch": 2,
+          "rest_gap_short": 1,
+          "late_for_serving": 2,
+          "hold_exceeded": 2,
+          "cook_overbooked": 4,
+          "burner_overbooked": 2,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 8
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 17,
+        "kinds": {
+          "hold_exceeded": 3,
+          "missing_step": 1,
+          "late_for_serving": 2,
+          "duration_mismatch": 1,
+          "before_start": 3,
+          "cook_overbooked": 6,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 8
+      }
+    },
+    {
+      "menu": "easy-05",
+      "dishes": 3,
+      "steps": 9,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 8,
+        "kinds": {
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "hold_exceeded": 2,
+          "oven_temp_conflict": 3
+        },
+        "seconds": 7
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 5,
+        "kinds": {
+          "hold_exceeded": 3,
+          "rest_gap_short": 1,
+          "late_for_serving": 1
+        },
+        "seconds": 7
+      }
+    },
+    {
+      "menu": "easy-06",
+      "dishes": 3,
+      "steps": 8,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 9,
+        "kinds": {
+          "hold_exceeded": 1,
+          "duration_mismatch": 2,
+          "late_for_serving": 2,
+          "rest_gap_short": 1,
+          "cook_overbooked": 2,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 6
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 11,
+        "kinds": {
+          "hold_exceeded": 1,
+          "duration_mismatch": 2,
+          "late_for_serving": 2,
+          "rest_gap_short": 1,
+          "cook_overbooked": 4,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 6
+      }
+    },
+    {
+      "menu": "easy-07",
+      "dishes": 4,
+      "steps": 8,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 5,
+        "kinds": {
+          "hold_exceeded": 2,
+          "late_for_serving": 3
+        },
+        "seconds": 6
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 7,
+        "kinds": {
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "before_start": 1,
+          "hold_exceeded": 1,
+          "burner_overbooked": 3
+        },
+        "seconds": 6
+      }
+    },
+    {
+      "menu": "hard-01",
+      "dishes": 7,
+      "steps": 19,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 19,
+        "kinds": {
+          "hold_exceeded": 6,
+          "late_for_serving": 5,
+          "duration_mismatch": 2,
+          "cook_overbooked": 4,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 16
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 20,
+        "kinds": {
+          "rest_gap_short": 2,
+          "late_for_serving": 2,
+          "hold_exceeded": 3,
+          "duration_mismatch": 3,
+          "cook_overbooked": 5,
+          "oven_temp_conflict": 5
+        },
+        "seconds": 15
+      }
+    },
+    {
+      "menu": "hard-02",
+      "dishes": 7,
+      "steps": 18,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 10
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 21,
+        "kinds": {
+          "hold_exceeded": 7,
+          "late_for_serving": 5,
+          "step_order": 1,
+          "missing_step": 1,
+          "cook_overbooked": 6,
+          "burner_overbooked": 1
+        },
+        "seconds": 14
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 25,
+        "kinds": {
+          "step_order": 1,
+          "hold_exceeded": 5,
+          "cook_overbooked": 13,
+          "burner_overbooked": 1,
+          "oven_temp_conflict": 5
+        },
+        "seconds": 14
+      }
+    },
+    {
+      "menu": "hard-03",
+      "dishes": 6,
+      "steps": 16,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 45
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 34,
+        "kinds": {
+          "before_start": 13,
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "hold_exceeded": 5,
+          "cook_overbooked": 6,
+          "burner_overbooked": 4,
+          "oven_temp_conflict": 3
+        },
+        "seconds": 13
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 33,
+        "kinds": {
+          "before_start": 14,
+          "hold_exceeded": 6,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "cook_overbooked": 10,
+          "burner_overbooked": 1
+        },
+        "seconds": 13
+      }
+    },
+    {
+      "menu": "hard-04",
+      "dishes": 8,
+      "steps": 23,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 34,
+        "kinds": {
+          "duration_mismatch": 4,
+          "hold_exceeded": 4,
+          "rest_gap_short": 1,
+          "late_for_serving": 3,
+          "step_order": 1,
+          "cook_overbooked": 13,
+          "burner_overbooked": 4,
+          "oven_temp_conflict": 4
+        },
+        "seconds": 18
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 29,
+        "kinds": {
+          "rest_gap_short": 2,
+          "late_for_serving": 2,
+          "hold_exceeded": 4,
+          "duration_mismatch": 3,
+          "cook_overbooked": 11,
+          "oven_temp_conflict": 5,
+          "burner_overbooked": 2
+        },
+        "seconds": 18
+      }
+    },
+    {
+      "menu": "hard-05",
+      "dishes": 7,
+      "steps": 16,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 20
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 19,
+        "kinds": {
+          "hold_exceeded": 4,
+          "rest_gap_short": 1,
+          "late_for_serving": 6,
+          "duration_mismatch": 2,
+          "missing_step": 1,
+          "cook_overbooked": 2,
+          "oven_temp_conflict": 3
+        },
+        "seconds": 12
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 35,
+        "kinds": {
+          "before_start": 12,
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "hold_exceeded": 5,
+          "cook_overbooked": 10,
+          "burner_overbooked": 3,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 13
+      }
+    },
+    {
+      "menu": "hard-06",
+      "dishes": 7,
+      "steps": 16,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 16,
+        "kinds": {
+          "hold_exceeded": 5,
+          "duration_mismatch": 1,
+          "late_for_serving": 1,
+          "cook_overbooked": 7,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 12
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 20,
+        "kinds": {
+          "hold_exceeded": 5,
+          "duration_mismatch": 1,
+          "late_for_serving": 1,
+          "cook_overbooked": 9,
+          "oven_temp_conflict": 4
+        },
+        "seconds": 13
+      }
+    },
+    {
+      "menu": "medium-01",
+      "dishes": 6,
+      "steps": 17,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 20,
+        "kinds": {
+          "hold_exceeded": 5,
+          "rest_gap_short": 1,
+          "late_for_serving": 3,
+          "duration_mismatch": 2,
+          "cook_overbooked": 6,
+          "burner_overbooked": 2,
+          "oven_overbooked": 1
+        },
+        "seconds": 14
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 20,
+        "kinds": {
+          "rest_gap_short": 2,
+          "late_for_serving": 2,
+          "duration_mismatch": 2,
+          "hold_exceeded": 3,
+          "cook_overbooked": 8,
+          "burner_overbooked": 2,
+          "oven_overbooked": 1
+        },
+        "seconds": 13
+      }
+    },
+    {
+      "menu": "medium-02",
+      "dishes": 5,
+      "steps": 14,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 16,
+        "kinds": {
+          "duration_mismatch": 2,
+          "hold_exceeded": 3,
+          "late_for_serving": 2,
+          "cook_overbooked": 5,
+          "oven_temp_conflict": 4
+        },
+        "seconds": 11
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 14,
+        "kinds": {
+          "hold_exceeded": 2,
+          "late_for_serving": 2,
+          "duration_mismatch": 3,
+          "rest_gap_short": 2,
+          "cook_overbooked": 3,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 11
+      }
+    },
+    {
+      "menu": "medium-03",
+      "dishes": 5,
+      "steps": 13,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 11,
+        "kinds": {
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "hold_exceeded": 4,
+          "cook_overbooked": 1,
+          "oven_temp_conflict": 3
+        },
+        "seconds": 10
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 8,
+        "kinds": {
+          "hold_exceeded": 5,
+          "rest_gap_short": 1,
+          "late_for_serving": 1,
+          "cook_overbooked": 1
+        },
+        "seconds": 10
+      }
+    },
+    {
+      "menu": "medium-04",
+      "dishes": 5,
+      "steps": 11,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 9,
+        "kinds": {
+          "rest_gap_short": 1,
+          "late_for_serving": 3,
+          "hold_exceeded": 2,
+          "duration_mismatch": 1,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 8
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 13,
+        "kinds": {
+          "duration_mismatch": 3,
+          "rest_gap_short": 1,
+          "late_for_serving": 3,
+          "before_start": 1,
+          "hold_exceeded": 1,
+          "cook_overbooked": 2,
+          "oven_temp_conflict": 2
+        },
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "medium-05",
+      "dishes": 5,
+      "steps": 13,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 10,
+        "kinds": {
+          "hold_exceeded": 4,
+          "duration_mismatch": 1,
+          "rest_gap_short": 1,
+          "cook_overbooked": 2,
+          "burner_overbooked": 2
+        },
+        "seconds": 10
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 13,
+        "kinds": {
+          "hold_exceeded": 4,
+          "before_start": 7,
+          "duration_mismatch": 1,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 10
+      }
+    },
+    {
+      "menu": "medium-06",
+      "dishes": 5,
+      "steps": 12,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 11,
+        "kinds": {
+          "duration_mismatch": 1,
+          "step_order": 1,
+          "late_for_serving": 4,
+          "hold_exceeded": 3,
+          "missing_step": 1,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 8
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 10,
+        "kinds": {
+          "missing_step": 1,
+          "late_for_serving": 2,
+          "duration_mismatch": 3,
+          "rest_gap_short": 1,
+          "cook_overbooked": 2,
+          "oven_temp_conflict": 1
+        },
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "medium-07",
+      "dishes": 5,
+      "steps": 13,
+      "dinnerRush": {
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "violations": 12,
+        "kinds": {
+          "late_for_serving": 1,
+          "hold_exceeded": 4,
+          "cook_overbooked": 4,
+          "oven_temp_conflict": 3
+        },
+        "seconds": 10
+      },
+      "stepwise": {
+        "parsed": true,
+        "violations": 10,
+        "kinds": {
+          "hold_exceeded": 5,
+          "late_for_serving": 1,
+          "oven_temp_conflict": 3,
+          "cook_overbooked": 1
+        },
+        "seconds": 10
+      }
+    }
+  ]
+}

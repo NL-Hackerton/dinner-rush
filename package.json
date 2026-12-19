@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=24.16"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

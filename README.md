@@ -1,0 +1,143 @@
+# Dinner Rush
+
+An [OpenClaw](https://github.com/openclaw/openclaw) plugin and skill that gets every dish of a multi-dish meal on the table at the same time.
+
+Tell your OpenClaw agent what you are cooking, when you want to eat, and what the kitchen has. Dinner Rush plans the cooking backwards from serving time without oven, burner or cook conflicts, saves one OpenClaw automation per reminder, and when you say "the turkey is running 30 minutes late" it replans from now and moves the reminders.
+
+It runs fully local with a 4B model (`qwen3:4b-instruct` on Ollama). No API key is needed.
+
+## What OpenClaw does here
+
+| OpenClaw feature | Used for | What breaks without it |
+|---|---|---|
+| Skill (`skills/dinner-rush/SKILL.md`) | Tells the agent when to plan, when to replan, and to take times only from the tools | The agent invents its own timeline |
+| Plugin tools (`dinner_plan`, `dinner_replan`, `dinner_recipe_add`, `dinner_recipes`, `dinner_check`) | Deterministic backward planner and checker; the model only maps words to arguments | Schedules break kitchen rules (see Benchmarks) |
+| Automations (Gateway scheduler via the `gateway_start` hook) | One one-shot job per reminder; replans delete outdated jobs and save new ones | No timers, or timers that no longer match the plan |
+| `before_agent_reply` hook (cron trigger) | When a reminder fires, the plugin answers with the planned text; no model call | Each reminder costs a model turn and can be reworded wrongly |
+| `before_tool_call` hook on `automations` | Blocks the agent from creating, editing or deleting cooking reminders by hand | Hand-made reminders drift from the checked plan |
+| Agent workspace state | `dinner-rush/plan.json`, `kitchen.json`, printable run sheet and Gantt SVG | Kitchen setup must be repeated; replans have nothing to start from |
+| Channels / Control UI / TUI | The same conversation on WebChat, the terminal UI, or any connected chat app | — |
+
+The language model decides what the user means: which dishes, which serve time, which event ("running late", "oven died", "guests are late"). The tools and hooks guarantee that every schedule and every reminder obeys the kitchen rules.
+
+```mermaid
+flowchart LR
+  U[User in WebChat / TUI / chat app] -->|"Christmas dinner at 18:00 ..."| A[OpenClaw agent + dinner-rush skill]
+  A -->|dinner_plan| P[Planner + checker]
+  P -->|0-violation schedule| S[(workspace: plan.json, run sheet, Gantt)]
+  P -->|save / delete jobs| C[OpenClaw automations]
+  C -->|reminder fires| H[before_agent_reply hook]
+  H -->|"Reminder 13:45 — put the turkey in (175°C)"| U
+  A -.->|automations add/remove dr-*| G[before_tool_call guard]
+  G -.->|blocked| A
+  U -->|"turkey is 30 min late"| A -->|dinner_replan| P
+```
+
+## Quick start
+
+Requirements: Node 24.16+ or 26.1+, [OpenClaw 2026.12.15](https://docs.openclaw.ai/start/getting-started), and a model. The commands below use [Ollama](https://ollama.com) with `qwen3:4b-instruct`; any OpenClaw model provider works.
+
+```bash
+# 1. OpenClaw with a local model
+npm install -g openclaw@2026.12.15
+ollama pull qwen3:4b-instruct
+openclaw onboard --non-interactive --accept-risk --auth-choice ollama \
+  --custom-base-url http://localhost:11434 --custom-model-id qwen3:4b-instruct --skip-channels
+
+# 2. Dinner Rush
+git clone https://github.com/NL-Hackerton/dinner-rush && cd dinner-rush && npm install
+openclaw plugins install --link . --accept-capabilities
+openclaw plugins enable dinner-rush
+
+# 3. Run and chat
+openclaw gateway run          # in one terminal
+openclaw tui                  # in another (or: openclaw dashboard for WebChat)
+```
+
+Then type:
+
+```text
+Christmas dinner at 18:00: roast turkey, stuffing, mashed potatoes, green beans,
+gravy and pumpkin pie. One oven, four burners. Alex and Sam are cooking.
+```
+
+Expected answer (abridged):
+
+```text
+Plan 0ba9ec rev 1: serve at 18:00. Start cooking 275 minutes before serving (13:25).
+17 steps, 0 rule violations (checked).
+Reminders: 8 saved in OpenClaw automations. First: 13:25 kitchen time.
+
+                          14:00   15:00   16:00   17:00
+Roast turkey        CCCCOOOOOOOOOOOOOOOOOOOOOOOOOOOO....CC|
+Herb stuffing       ............................CCBBOOOOOO|
+Mashed potatoes     ..........................CCCCBBBBCC..|
+Garlic green beans  ..................................CCBB|
+Gravy               ..................................BBBB|
+Pumpkin pie         ....................CCOOOOOOOO........|
+O oven  B burner  C counter  . idle  | serve
+```
+
+`openclaw automations list` now shows eight `dr-…` jobs. Later in the day:
+
+```text
+> The turkey is running 30 minutes late.
+Reminders: 8 saved in OpenClaw automations, 8 outdated removed.
+Replanned after delay (roast-turkey): rev 2, 0 rule violations (checked).
+Serving moves to 18:30 (was 18:00).
+```
+
+### Settings
+
+```bash
+# Recommended for small local models: keep the Dinner Rush tools directly visible
+openclaw config set tools.toolSearch '{"exclude":[{"name":"dinner_*"},{"name":"automations"}]}' --strict-json
+
+# Demo mode: one real minute = one kitchen hour, first reminder 2 minutes after planning
+openclaw config set plugins.entries.dinner-rush.config '{"timeScale":60,"warpLeadSeconds":120}' --strict-json
+```
+
+| Key (`plugins.entries.dinner-rush.config`) | Default | Meaning |
+|---|---|---|
+| `timeScale` | `1` | Time-warp factor for demos; `1` is real time |
+| `warpLeadSeconds` | `120` | Time-warp only: delay before the first reminder |
+| `timeZone` | Gateway zone | IANA zone for "18:00"-style serve times |
+| `sessionTarget` | `main` | Session where reminders are posted |
+| `guard` | `true` | Set `false` only to experiment without the reminder guard |
+
+To get reminders on your phone, connect a chat channel to OpenClaw (for example [Telegram](https://docs.openclaw.ai/channels/telegram)) and talk to the agent there; reminders are posted to the agent's main session.
+
+### Your own recipes
+
+Paste a recipe and the agent calls `dinner_recipe_add` with one line per step:
+
+```text
+Roast the turkey; 3h 30m; oven 165C; hands-off; rest 30
+Boil the potatoes; 25 min; pot
+```
+
+Fields: label; duration (`45 min`, `1h 30m`); equipment (`oven 180C` / `350F`, `burner`, `pan`, `pot`, `counter`); `hands-on` or `hands-off`; `rest N` (minutes before the next step); `hold N` (minutes the result may wait). Twenty-two recipes are bundled in `data/recipes/`.
+
+## Rules the planner enforces
+
+- Steps of a dish run in order, with rest gaps and hold limits (food that must not sit too long).
+- Each oven holds at most two dishes at a time, and only at the same temperature.
+- One step per burner; one hands-on step per cook.
+- Everything is ready at the serve time; if that is impossible, the planner says why and proposes the earliest workable time.
+- In real-time mode nothing is scheduled in the past.
+
+## Development
+
+```bash
+npm test            # engine and plugin tests (node --test)
+npm run typecheck
+node bench/baseline.ts --engine ollama --variant both   # model-only baseline
+node bench/baseline.ts --engine codex --variant plain   # frontier-model baseline (Codex CLI)
+node bench/flow.ts --profile <openclaw-profile> --reps 3 # end-to-end through a running Gateway
+```
+
+`bench/spike/README.md` records why the plugin saves reminders itself instead of asking the model to call the `automations` tool.
+
+## License
+
+MIT. See `LICENSE`.

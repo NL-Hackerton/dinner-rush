@@ -1,0 +1,395 @@
+{
+  "model": "gpt-6.3-astra",
+  "generatedAt": "2026-12-19T08:49:05.447Z",
+  "variants": [
+    "plain"
+  ],
+  "rows": [
+    {
+      "menu": "easy-01",
+      "dishes": 3,
+      "steps": 9,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 10
+      }
+    },
+    {
+      "menu": "easy-02",
+      "dishes": 3,
+      "steps": 7,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "easy-03",
+      "dishes": 3,
+      "steps": 9,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "easy-04",
+      "dishes": 4,
+      "steps": 10,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 10
+      }
+    },
+    {
+      "menu": "easy-05",
+      "dishes": 3,
+      "steps": 9,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "easy-06",
+      "dishes": 3,
+      "steps": 8,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 9
+      }
+    },
+    {
+      "menu": "easy-07",
+      "dishes": 4,
+      "steps": 8,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 11
+      }
+    },
+    {
+      "menu": "hard-01",
+      "dishes": 7,
+      "steps": 19,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 17
+      }
+    },
+    {
+      "menu": "hard-02",
+      "dishes": 7,
+      "steps": 18,
+      "feasibleAtServeTime": false,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 10
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": false,
+        "violations": 1,
+        "kinds": {
+          "before_start": 1
+        },
+        "seconds": 15
+      }
+    },
+    {
+      "menu": "hard-03",
+      "dishes": 6,
+      "steps": 16,
+      "feasibleAtServeTime": false,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 45
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": false,
+        "violations": 5,
+        "kinds": {
+          "before_start": 5
+        },
+        "seconds": 14
+      }
+    },
+    {
+      "menu": "hard-04",
+      "dishes": 8,
+      "steps": 23,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 20
+      }
+    },
+    {
+      "menu": "hard-05",
+      "dishes": 7,
+      "steps": 16,
+      "feasibleAtServeTime": false,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 20
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": false,
+        "violations": 2,
+        "kinds": {
+          "before_start": 2
+        },
+        "seconds": 16
+      }
+    },
+    {
+      "menu": "hard-06",
+      "dishes": 7,
+      "steps": 16,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 14
+      }
+    },
+    {
+      "menu": "medium-01",
+      "dishes": 6,
+      "steps": 17,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 13
+      }
+    },
+    {
+      "menu": "medium-02",
+      "dishes": 5,
+      "steps": 14,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 12
+      }
+    },
+    {
+      "menu": "medium-03",
+      "dishes": 5,
+      "steps": 13,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 12
+      }
+    },
+    {
+      "menu": "medium-04",
+      "dishes": 5,
+      "steps": 11,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 12
+      }
+    },
+    {
+      "menu": "medium-05",
+      "dishes": 5,
+      "steps": 13,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 12
+      }
+    },
+    {
+      "menu": "medium-06",
+      "dishes": 5,
+      "steps": 12,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 11
+      }
+    },
+    {
+      "menu": "medium-07",
+      "dishes": 5,
+      "steps": 13,
+      "feasibleAtServeTime": true,
+      "dinnerRush": {
+        "correct": true,
+        "violations": 0,
+        "servedLateMinutes": 0
+      },
+      "plain": {
+        "parsed": true,
+        "saidImpossible": false,
+        "correct": true,
+        "violations": 0,
+        "kinds": {},
+        "seconds": 12
+      }
+    }
+  ]
+}

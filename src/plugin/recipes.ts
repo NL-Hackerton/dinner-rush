@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import type { Dish, Equipment, Step } from "../engine/types.ts";
+import { ToolInputError } from "./errors.ts";
 import { readUserRecipes } from "./state.ts";
 
 const BUNDLED_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "data", "recipes");
@@ -30,17 +32,39 @@ export function slug(text: string): string {
     .slice(0, 40);
 }
 
-/** Resolve a free-form dish reference ("mashed potatoes", "mashed-potatoes") to a recipe. */
+/** Recipe id for a dish name; names without Latin letters or digits get a stable hashed id. */
+export function recipeId(name: string): string {
+  return slug(name) || `recipe-${createHash("sha1").update(name.trim()).digest("hex").slice(0, 8)}`;
+}
+
+const words = (text: string) => slug(text).split("-").filter(Boolean);
+
+/**
+ * Resolve a free-form dish reference ("mashed potatoes", "turkey") to a recipe.
+ * Exact id or name wins; otherwise every word of the reference must appear in the
+ * recipe's id or name, and the closest match (fewest extra words) is chosen.
+ * Throws when two recipes match equally well.
+ */
 export function findRecipe(recipes: Map<string, Dish>, ref: string): Dish | undefined {
-  const key = slug(ref);
+  const key = recipeId(ref);
   if (recipes.has(key)) return recipes.get(key);
-  for (const d of recipes.values()) {
-    if (slug(d.name) === key) return d;
+  for (const d of recipes.values()) if (recipeId(d.name) === key) return d;
+  const want = words(ref);
+  if (want.length === 0) return undefined;
+  // Matches on the display name rank before matches that only hit the id ("turkey" → "Roast turkey", not "turkey-gravy" named "Gravy").
+  const scored = [...recipes.values()]
+    .map((d) => {
+      const name = new Set(words(d.name));
+      const all = new Set([...words(d.id), ...name]);
+      const inName = want.every((w) => name.has(w));
+      return { d, ok: inName || want.every((w) => all.has(w)), extra: (inName ? 0 : 100) + (inName ? name.size : all.size) - want.length };
+    })
+    .filter((x) => x.ok)
+    .sort((a, b) => a.extra - b.extra);
+  if (scored.length > 1 && scored[0].extra === scored[1].extra) {
+    throw new ToolInputError(`"${ref}" could mean ${scored.filter((x) => x.extra === scored[0].extra).map((x) => x.d.id).join(" or ")}; use the exact id.`);
   }
-  for (const d of recipes.values()) {
-    if (d.id.includes(key) || key.includes(d.id) || slug(d.name).includes(key)) return d;
-  }
-  return undefined;
+  return scored[0]?.d;
 }
 
 function parseMinutes(text: string): number | undefined {
@@ -73,40 +97,44 @@ function parseEquipment(text: string): Equipment {
   return "none";
 }
 
+export const RECIPE_ADD_DESCRIPTION =
+  'Save a recipe the user pasted. One string per step: "label; duration; equipment[ temp]; hands-on|hands-off; rest N; hold N". Example step: "Roast the turkey; 3h; oven 165C; hands-off; rest 30". Resting or waiting after a step is written as "rest N" on that step, not as a separate step. Show the parsed steps to the user to confirm.';
+
 /**
  * Parse one step line written as `label; duration; equipment[ temp]; flags`.
  * Example: "Roast the turkey; 3h; oven 165C; hands-off; rest 30; hold 20".
- * Throws with a corrective message when the line cannot be understood.
+ * Throws a ToolInputError with a corrective message when the line cannot be understood.
  */
 export function parseStepLine(line: string, index: number): Step {
   const parts = line.split(";").map((p) => p.trim()).filter(Boolean);
   if (parts.length < 2) {
-    throw new Error(
+    throw new ToolInputError(
       `Step ${index + 1} "${line}" needs at least "label; duration". Example: "Roast the turkey; 3h; oven 165C; hands-off; rest 30"`,
     );
   }
   const label = parts[0];
-  const rest = parts.slice(1).join(" ; ");
-  const minutes = parseMinutes(rest);
+  const clauses = parts.slice(1);
+  const isRest = (c: string) => /^rest(ing)?\b/i.test(c);
+  const isHold = (c: string) => /^hold\b/i.test(c);
+  const main = clauses.filter((c) => !isRest(c) && !isHold(c));
+  const minutes = main.map(parseMinutes).find((m) => m !== undefined);
   if (!minutes || minutes <= 0) {
-    throw new Error(`Step ${index + 1} "${line}" has no duration. Write it like "45 min" or "1h 30m".`);
+    throw new ToolInputError(`Step ${index + 1} "${line}" has no duration. Write it like "45 min" or "1h 30m".`);
   }
-  const equipment = parseEquipment(rest) !== "none" ? parseEquipment(rest) : parseEquipment(label);
-  const ovenTempC = equipment === "oven" ? parseTempC(rest) ?? 180 : undefined;
+  const body = main.join(" ; ");
+  const equipment = parseEquipment(body) !== "none" ? parseEquipment(body) : parseEquipment(label);
+  const ovenTempC = equipment === "oven" ? parseTempC(body) ?? 180 : undefined;
   let handsOn = equipment !== "oven" && equipment !== "none";
-  if (/hands[- ]?on|active|stir/i.test(rest)) handsOn = true;
-  if (/hands[- ]?off|passive|unattended/i.test(rest)) handsOn = false;
-  const restM = rest.match(/\brest(?:ing)?\s*(\d+)/i);
-  const holdM = rest.match(/\bhold\s*(\d+)/i);
-  const step: Step = {
-    id: `s${index + 1}`,
-    label,
-    minutes,
-    equipment,
-    handsOn,
-  };
+  if (/hands[- ]?on|active|stir/i.test(body)) handsOn = true;
+  if (/hands[- ]?off|passive|unattended/i.test(body)) handsOn = false;
+  const restClause = clauses.find(isRest);
+  const holdClause = clauses.find(isHold);
+  const clauseMinutes = (c: string) => parseMinutes(c) ?? (c.match(/(\d+)/) ? parseInt(c.match(/(\d+)/)![1], 10) : undefined);
+  const step: Step = { id: `s${index + 1}`, label, minutes, equipment, handsOn };
   if (ovenTempC !== undefined) step.ovenTempC = ovenTempC;
-  if (restM) step.minGapAfterMinutes = parseInt(restM[1], 10);
-  if (holdM) step.maxHoldMinutes = parseInt(holdM[1], 10);
+  const restMinutes = restClause ? clauseMinutes(restClause) : undefined;
+  const holdMinutes = holdClause ? clauseMinutes(holdClause) : undefined;
+  if (restMinutes !== undefined) step.minGapAfterMinutes = restMinutes;
+  if (holdMinutes !== undefined) step.maxHoldMinutes = holdMinutes;
   return step;
 }

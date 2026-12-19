@@ -1,6 +1,6 @@
 // Reminder specs (time, cook, text) for each scheduled step plus serving.
-// The engine only computes the specs; registering them is the agent's job
-// through OpenClaw automations.
+// The engine only computes the specs; the plugin saves them as OpenClaw
+// automations (src/plugin/scheduler.ts).
 
 import { formatIso, parseIso } from "./time.ts";
 import type { PlanInput, Reminder, ReminderOptions, Schedule, ScheduledStep } from "./types.ts";

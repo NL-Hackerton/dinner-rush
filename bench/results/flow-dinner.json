@@ -1,0 +1,25 @@
+{
+  "profile": "dinner",
+  "generatedAt": "2026-12-19T08:44:33.353Z",
+  "completed": 1,
+  "runs": 1,
+  "rows": [
+    {
+      "menu": "easy-01",
+      "rep": 1,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 18,
+      "replanSeconds": 13,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    }
+  ]
+}

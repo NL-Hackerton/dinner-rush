@@ -1,0 +1,187 @@
+[
+ {
+  "name": "Honey glazed salmon",
+  "text": "Mix honey, soy sauce and garlic and brush it over the salmon fillets (5 minutes). Roast at 200C for 15 minutes. Let rest 5 minutes before serving.",
+  "expected": [
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "oven",
+    15,
+    200
+   ]
+  ]
+ },
+ {
+  "name": "Garlic bread",
+  "text": "Mash butter with garlic and parsley, about 5 min. Spread on the sliced baguette. Bake at 180 C for 12 minutes until golden.",
+  "expected": [
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "oven",
+    12,
+    180
+   ]
+  ]
+ },
+ {
+  "name": "Rice pilaf",
+  "text": "Saute the onion in a pot for 5 minutes. Add rice and toast it for 3 minutes. Add stock and simmer covered for 18 minutes. Rest off the heat 10 minutes, then fluff.",
+  "expected": [
+   [
+    "burner",
+    5,
+    null
+   ],
+   [
+    "burner",
+    3,
+    null
+   ],
+   [
+    "burner",
+    18,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Roast pork belly",
+  "text": "Score and salt the pork, 15 minutes. Roast at 160C for 2 hours, then turn the oven up and blast at 230C for 30 minutes. Rest 15 minutes.",
+  "expected": [
+   [
+    "counter",
+    15,
+    null
+   ],
+   [
+    "oven",
+    120,
+    160
+   ],
+   [
+    "oven",
+    30,
+    230
+   ]
+  ]
+ },
+ {
+  "name": "Caesar salad",
+  "text": "Whisk the dressing (10 min). Chop romaine and toss with dressing and croutons, 5 minutes.",
+  "expected": [
+   [
+    "counter",
+    10,
+    null
+   ],
+   [
+    "counter",
+    5,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Chocolate lava cakes",
+  "text": "Melt chocolate and butter in a pan over low heat, 5 minutes. Whisk in eggs and sugar, 5 minutes. Bake at 425F for 12 minutes and serve immediately.",
+  "expected": [
+   [
+    "burner",
+    5,
+    null
+   ],
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "oven",
+    12,
+    220
+   ]
+  ]
+ },
+ {
+  "name": "Tomato soup",
+  "text": "Cook onions and garlic in a pot for 8 minutes. Add tomatoes and stock and simmer 25 minutes. Blend until smooth, 5 minutes.",
+  "expected": [
+   [
+    "burner",
+    8,
+    null
+   ],
+   [
+    "burner",
+    25,
+    null
+   ],
+   [
+    "counter",
+    5,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Baked potatoes",
+  "text": "Scrub and prick the potatoes, 5 min. Bake at 200C for 1 hour 15 minutes.",
+  "expected": [
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "oven",
+    75,
+    200
+   ]
+  ]
+ },
+ {
+  "name": "Steamed broccoli",
+  "text": "Cut the broccoli into florets (5 minutes), then steam in a pot for 6 minutes.",
+  "expected": [
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "burner",
+    6,
+    null
+   ]
+  ]
+ },
+ {
+  "name": "Yorkshire puddings",
+  "text": "Whisk the batter (5 minutes) and let it rest 30 minutes. Heat oil in the tin in the oven at 230C for 10 minutes, then pour in the batter and bake 20 minutes.",
+  "expected": [
+   [
+    "counter",
+    5,
+    null
+   ],
+   [
+    "oven",
+    10,
+    230
+   ],
+   [
+    "oven",
+    20,
+    230
+   ]
+  ]
+ }
+]

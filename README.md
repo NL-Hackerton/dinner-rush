@@ -130,7 +130,7 @@ All numbers come from the scripts in `bench/`; raw results are in `bench/results
 |---|---|
 | `qwen3:4b-instruct`, plain prompt | 17 / 20 |
 | `qwen3:4b-instruct`, "work backwards and check every resource" prompt | 17 / 20 |
-| `gpt-6.3-astra` via Codex CLI, plain prompt | FRONTIER_LINE |
+| `gpt-6.3-astra` via Codex CLI, plain prompt | 0 / 10 measured (easy-01–07, hard-01–03; the run stopped at a usage limit) |
 | Dinner Rush planner | 0 / 20 |
 
 With both prompts the 4B model declared all 20 menus impossible; it is "right" only on the three menus that really are impossible as asked. A frontier model handles the scheduling well. Dinner Rush's value is that the guarantee does not depend on the model: a 4B local model only has to pick the dishes and the serve time.

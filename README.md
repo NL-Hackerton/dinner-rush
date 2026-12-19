@@ -55,7 +55,7 @@ gravy and pumpkin pie. One oven, four burners. Alex and Sam are cooking.
 Expected answer (abridged):
 
 ```text
-Plan 0ba9ec rev 1: serve at 18:00. Start cooking 275 minutes before serving (13:25).
+Plan 72797b rev 1: serve at 18:00. Start cooking 275 minutes before serving (13:25).
 17 steps, 0 rule violations (checked).
 Reminders: 17 saved in OpenClaw automations. First: 13:25 kitchen time.
 

@@ -1,6 +1,6 @@
 {
   "model": "gpt-6.3-astra",
-  "generatedAt": "2026-12-19T08:49:05.447Z",
+  "generatedAt": "2026-12-19T09:42:07.572Z",
   "variants": [
     "plain"
   ],
@@ -21,7 +21,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 10
+        "seconds": 12
       }
     },
     {
@@ -59,7 +59,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 9
+        "seconds": 10
       }
     },
     {
@@ -97,7 +97,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 9
+        "seconds": 10
       }
     },
     {
@@ -116,7 +116,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 9
+        "seconds": 10
       }
     },
     {
@@ -135,7 +135,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 11
+        "seconds": 10
       }
     },
     {
@@ -154,7 +154,7 @@
         "correct": true,
         "violations": 0,
         "kinds": {},
-        "seconds": 17
+        "seconds": 15
       }
     },
     {
@@ -169,13 +169,10 @@
       },
       "plain": {
         "parsed": true,
-        "saidImpossible": false,
-        "correct": false,
-        "violations": 1,
-        "kinds": {
-          "before_start": 1
-        },
-        "seconds": 15
+        "saidImpossible": true,
+        "correct": true,
+        "violations": null,
+        "seconds": 10
       }
     },
     {
@@ -190,13 +187,10 @@
       },
       "plain": {
         "parsed": true,
-        "saidImpossible": false,
-        "correct": false,
-        "violations": 5,
-        "kinds": {
-          "before_start": 5
-        },
-        "seconds": 14
+        "saidImpossible": true,
+        "correct": true,
+        "violations": null,
+        "seconds": 6
       }
     },
     {
@@ -210,12 +204,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 20
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -229,14 +221,10 @@
         "servedLateMinutes": 20
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
+        "parsed": false,
         "correct": false,
-        "violations": 2,
-        "kinds": {
-          "before_start": 2
-        },
-        "seconds": 16
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -250,12 +238,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 14
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -269,12 +255,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 13
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -288,12 +272,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 12
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -307,12 +289,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 12
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -326,12 +306,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 12
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -345,12 +323,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 12
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -364,12 +340,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 11
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     },
     {
@@ -383,12 +357,10 @@
         "servedLateMinutes": 0
       },
       "plain": {
-        "parsed": true,
-        "saidImpossible": false,
-        "correct": true,
-        "violations": 0,
-        "kinds": {},
-        "seconds": 12
+        "parsed": false,
+        "correct": false,
+        "violations": null,
+        "error": "You\u2019ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 22nd, 2026 8:55 AM."
       }
     }
   ]

@@ -1,0 +1,324 @@
+{
+  "model": "qwen3:4b-instruct",
+  "generatedAt": "2026-12-19T09:39:23.411Z",
+  "totals": {
+    "steps": 6,
+    "equipment": 6,
+    "minutes": 6,
+    "ovenTemp": 5,
+    "parsed": 6
+  },
+  "n": 10,
+  "rows": [
+    {
+      "name": "Honey glazed salmon",
+      "error": "Step 3 \"rest 5\" needs at least \"label; duration\". Example: \"Roast the turkey; 3h; oven 165C; hands-off; rest 30\"",
+      "steps": [],
+      "expected": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          15,
+          200
+        ]
+      ],
+      "sameCount": false,
+      "eq": false,
+      "mins": false,
+      "temps": false
+    },
+    {
+      "name": "Garlic bread",
+      "error": "Step 2 \"Spread on the sliced baguette; 0 min; hands-on\" has no duration. Write it like \"45 min\" or \"1h 30m\".",
+      "steps": [],
+      "expected": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          12,
+          180
+        ]
+      ],
+      "sameCount": false,
+      "eq": false,
+      "mins": false,
+      "temps": false
+    },
+    {
+      "name": "Rice pilaf",
+      "error": "Step 4 \"Rest off the heat 10 minutes; rest 10; hands-off\" has no duration. Write it like \"45 min\" or \"1h 30m\".",
+      "steps": [],
+      "expected": [
+        [
+          "burner",
+          5,
+          null
+        ],
+        [
+          "burner",
+          3,
+          null
+        ],
+        [
+          "burner",
+          18,
+          null
+        ]
+      ],
+      "sameCount": false,
+      "eq": false,
+      "mins": false,
+      "temps": false
+    },
+    {
+      "name": "Roast pork belly",
+      "error": "Step 4 \"Rest 15 minutes\" needs at least \"label; duration\". Example: \"Roast the turkey; 3h; oven 165C; hands-off; rest 30\"",
+      "steps": [],
+      "expected": [
+        [
+          "counter",
+          15,
+          null
+        ],
+        [
+          "oven",
+          120,
+          160
+        ],
+        [
+          "oven",
+          30,
+          230
+        ]
+      ],
+      "sameCount": false,
+      "eq": false,
+      "mins": false,
+      "temps": false
+    },
+    {
+      "name": "Caesar salad",
+      "steps": [
+        [
+          "counter",
+          10,
+          null
+        ],
+        [
+          "counter",
+          5,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "counter",
+          10,
+          null
+        ],
+        [
+          "counter",
+          5,
+          null
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
+    },
+    {
+      "name": "Chocolate lava cakes",
+      "steps": [
+        [
+          "burner",
+          5,
+          null
+        ],
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          12,
+          180
+        ]
+      ],
+      "expected": [
+        [
+          "burner",
+          5,
+          null
+        ],
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          12,
+          220
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": false
+    },
+    {
+      "name": "Tomato soup",
+      "steps": [
+        [
+          "burner",
+          8,
+          null
+        ],
+        [
+          "burner",
+          25,
+          null
+        ],
+        [
+          "none",
+          5,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "burner",
+          8,
+          null
+        ],
+        [
+          "burner",
+          25,
+          null
+        ],
+        [
+          "counter",
+          5,
+          null
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
+    },
+    {
+      "name": "Baked potatoes",
+      "steps": [
+        [
+          "none",
+          5,
+          null
+        ],
+        [
+          "oven",
+          75,
+          200
+        ]
+      ],
+      "expected": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          75,
+          200
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
+    },
+    {
+      "name": "Steamed broccoli",
+      "steps": [
+        [
+          "none",
+          5,
+          null
+        ],
+        [
+          "burner",
+          6,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "burner",
+          6,
+          null
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
+    },
+    {
+      "name": "Yorkshire puddings",
+      "steps": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          10,
+          230
+        ],
+        [
+          "oven",
+          20,
+          230
+        ]
+      ],
+      "expected": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          10,
+          230
+        ],
+        [
+          "oven",
+          20,
+          230
+        ]
+      ],
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import type { Dish, Kitchen, PlanInput, ReminderOptions, ReplanEvent } from "../
 import { check, clockAt, formatIso, ganttSvg, ganttText, plan, reminderAnchor, replan, simulatedMinute, toReminders } from "../engine/index.ts";
 import { groupReminders, jobName } from "./automations.ts";
 import { ToolInputError } from "./errors.ts";
-import { allRecipes, findRecipe, parseStepLine, recipeId } from "./recipes.ts";
+import { allRecipes, findRecipe, parseSteps, recipeId } from "./recipes.ts";
 import { runSheetHtml, runSheetMarkdown } from "./runsheet.ts";
 import { type Scheduler, syncReminders } from "./scheduler.ts";
 import {
@@ -167,7 +167,7 @@ export function toolRecipeAdd(workspaceDir: string, name: string, steps: string[
   if (!Array.isArray(steps) || steps.length === 0) {
     throw new ToolInputError('steps must be a list of lines like "Roast the turkey; 3h; oven 165C; hands-off; rest 30".');
   }
-  const dish: Dish = { id: recipeId(name), name: name.trim(), steps: steps.map((l, i) => parseStepLine(l, i)) };
+  const dish: Dish = { id: recipeId(name), name: name.trim(), steps: parseSteps(steps) };
   writeUserRecipe(workspaceDir, dish);
   const lines = dish.steps.map(
     (s, i) =>
@@ -266,7 +266,9 @@ export function toolPlan(
     return {
       state,
       text: [
-        "Show the user this plan (0 rule violations, already checked):",
+        state.jobs.every((j) => j.jobId)
+          ? "Done: the plan is checked (0 rule violations) and its reminders are already saved as OpenClaw automations. Do not create reminders yourself. Show the user this plan:"
+          : "The plan is checked (0 rule violations), but not every reminder was saved; tell the user which ones. Show the user this plan:",
         summarize(state),
         scheduled,
         "",
@@ -364,7 +366,9 @@ export function toolReplan(
     return {
       state: next,
       text: [
-        "Tell the user what changed:",
+        next.jobs.every((j) => j.jobId)
+          ? "Done: the reminders are already moved. Do not create reminders yourself. Tell the user what changed:"
+          : "Replanned, but not every reminder was saved; tell the user which ones. Tell the user what changed:",
         `Replanned after ${params.event}${dishId ? ` (${dishId})` : ""}: rev ${next.revision}, 0 rule violations (checked).`,
         serveMoved
           ? `Serving moves to ${clockAt(next.schedule.serveAt, 0)} (was ${clockAt(state.schedule.serveAt, 0)}).`

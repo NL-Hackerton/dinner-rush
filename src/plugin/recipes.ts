@@ -97,6 +97,29 @@ function parseEquipment(text: string): Equipment {
   return "none";
 }
 
+/**
+ * Parse all step lines of a recipe. A line that is only a rest ("Rest 15 minutes",
+ * "rest 5", "Let it rest 10 min; rest 10") becomes the rest gap of the step before it,
+ * because resting needs no equipment and no cook. A step written as "0 min" counts as 1 minute.
+ */
+export function parseSteps(lines: readonly string[]): Step[] {
+  const steps: Step[] = [];
+  for (const raw of lines) {
+    const line = String(raw).trim();
+    const label = line.split(";")[0].trim();
+    if (/^(let\s+(it|them)\s+)?rest(ing)?\b/i.test(label) && steps.length > 0) {
+      const minutes = parseMinutes(line) ?? Number(line.match(/(\d+)/)?.[1] ?? NaN);
+      if (Number.isFinite(minutes)) {
+        const prev = steps[steps.length - 1];
+        prev.minGapAfterMinutes = Math.max(prev.minGapAfterMinutes ?? 0, minutes);
+        continue;
+      }
+    }
+    steps.push(parseStepLine(line.replace(/;\s*0\s*(m|min|mins|minutes)\b/i, "; 1 min"), steps.length));
+  }
+  return steps;
+}
+
 export const RECIPE_ADD_DESCRIPTION =
   'Save a recipe the user pasted. One string per step: "label; duration; equipment[ temp]; hands-on|hands-off; rest N; hold N". Example step: "Roast the turkey; 3h; oven 165C; hands-off; rest 30". Resting or waiting after a step is written as "rest N" on that step, not as a separate step. Show the parsed steps to the user to confirm.';
 

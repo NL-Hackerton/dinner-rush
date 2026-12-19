@@ -13,7 +13,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { RECIPE_ADD_DESCRIPTION, parseStepLine } from "../src/plugin/recipes.ts";
+import { RECIPE_ADD_DESCRIPTION, parseSteps } from "../src/plugin/recipes.ts";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const args = new Map<string, string>();
@@ -41,12 +41,12 @@ const rows = [];
 const totals = { steps: 0, equipment: 0, minutes: 0, ovenTemp: 0, parsed: 0 };
 for (const c of cases) {
   const raw = await ask(`${TOOL}\n\nThe user pasted this recipe for "${c.name}":\n${c.text}\n\nAnswer with the tool arguments as JSON only.`);
-  let steps: ReturnType<typeof parseStepLine>[] = [];
+  let steps: ReturnType<typeof parseSteps> = [];
   let error: string | undefined;
   try {
     const lines = (JSON.parse(raw) as { steps?: unknown }).steps;
     if (!Array.isArray(lines)) throw new Error("no steps array");
-    steps = lines.map((l, i) => parseStepLine(String(l), i));
+    steps = parseSteps(lines.map(String));
   } catch (err) {
     error = (err as Error).message;
   }

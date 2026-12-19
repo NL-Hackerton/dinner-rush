@@ -10,7 +10,7 @@
 // Codex CLI (`codex exec`). Results go to bench/results/.
 
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +37,7 @@ const RULES = `Rules:
 - Steps of one dish run in the listed order. After a step, wait at least its minGapAfterMinutes before the next step of that dish.
 - The wait between consecutive steps of a dish (and between the last step and serving) may not exceed minGapAfterMinutes + maxHoldMinutes, when maxHoldMinutes is given.
 - Times are integer minutes relative to the serve time: 0 = serving, -60 = one hour before. The last step of each dish must end at or before 0.
+- No step may start before the earliest start (earliestStartMinutes in the meal data; cooking cannot begin earlier).
 - Each oven (unit 0..ovens-1) holds at most 2 dishes at a time, and only if they need the same ovenTempC.
 - Each burner (unit 0..burners-1) holds one step at a time.
 - Each handsOn step needs one cook from the cooks list for its whole duration; a cook does one handsOn step at a time.`;
@@ -44,7 +45,8 @@ const RULES = `Rules:
 const FORMAT = `Answer with JSON only: {"steps":[{"dishId":"...","stepId":"...","start":-120,"end":-90,"unit":0,"cook":"Name"}]}. Include "unit" for oven and burner steps and "cook" for handsOn steps. If no schedule can satisfy every rule with serving at 0, answer {"impossible":true,"reason":"..."} instead.`;
 
 function prompt(input: PlanInput, variant: string): string {
-  const data = JSON.stringify({ serveAt: input.serveAt, kitchen: input.kitchen, dishes: input.dishes });
+  const earliestStartMinutes = input.startAt ? Math.round((Date.parse(input.startAt) - Date.parse(input.serveAt)) / 60000) : undefined;
+  const data = JSON.stringify({ serveAt: input.serveAt, earliestStartMinutes, kitchen: input.kitchen, dishes: input.dishes });
   const think =
     variant === "stepwise"
       ? "Work backwards from serving: first place each dish's last step so it ends at 0 (respecting hold limits), then place earlier steps. Before answering, check every oven, burner and cook for overlaps and fix them."
@@ -135,7 +137,9 @@ for (const { id, input } of menus) {
       try {
         reply = await ask(prompt(input, variant));
       } catch {
-        row[variant] = { parsed: false, correct: false, violations: null, error: (err as Error).message };
+        // Keep only the reason, not local paths from the tool's output.
+        const reason = ((err as Error).message.match(/ERROR: ([^\n]+)/)?.[1] ?? (err as Error).message.split("\n")[0]).replace(/\/Users\/[^\s`'"]+/g, "<path>");
+        row[variant] = { parsed: false, correct: false, violations: null, error: reason };
         console.log(`${id} ${variant}: request failed -> wrong`);
         continue;
       }
@@ -160,6 +164,13 @@ for (const { id, input } of menus) {
 const outDir = join(root, "bench", "results");
 mkdirSync(outDir, { recursive: true });
 const file = join(outDir, `baseline-${model.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
+// A run limited with --menus updates those rows of an earlier result file and keeps the rest.
+if (only && existsSync(file)) {
+  const earlier = JSON.parse(readFileSync(file, "utf8")) as { rows: Record<string, unknown>[] };
+  const fresh = new Set(rows.map((r) => r.menu));
+  rows.push(...earlier.rows.filter((r) => !fresh.has(r.menu)));
+  rows.sort((a, b) => String(a.menu).localeCompare(String(b.menu)));
+}
 writeFileSync(file, JSON.stringify({ model, generatedAt: new Date().toISOString(), variants, rows }, null, 2));
 for (const variant of variants) {
   const wrong = rows.filter((r) => !(r[variant] as { correct: boolean }).correct).length;

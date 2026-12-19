@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import { check } from "../src/engine/index.ts";
 import { guardAutomationsCall, reminderText } from "../src/plugin/automations.ts";
-import { allRecipes, findRecipe, parseStepLine, recipeId } from "../src/plugin/recipes.ts";
+import { allRecipes, findRecipe, parseStepLine, parseSteps, recipeId } from "../src/plugin/recipes.ts";
 import type { Scheduler } from "../src/plugin/scheduler.ts";
 import { readPlan, writePlan } from "../src/plugin/state.ts";
 import { resolveServeAt, toolPlan, toolRecipeAdd, toolReplan } from "../src/plugin/tools.ts";
@@ -188,6 +188,13 @@ describe("review regressions", () => {
     assert.equal(step.maxHoldMinutes, 20);
   });
 
+  it("folds stand-alone rest lines into the previous step", () => {
+    const steps = parseSteps(["Roast at 160C; 2h; oven 160C", "Rest 15 minutes", "Carve; 10 min; counter"]);
+    assert.equal(steps.length, 2);
+    assert.equal(steps[0].minGapAfterMinutes, 15);
+    assert.equal(steps[1].id, "s2");
+  });
+
   it("gives non-Latin dish names a stable id", () => {
     assert.match(recipeId("잡채"), /^recipe-[0-9a-f]{8}$/);
     assert.equal(recipeId("잡채"), recipeId(" 잡채 "));
@@ -253,6 +260,9 @@ describe("review regressions", () => {
     assert.equal(guardAutomationsCall({ action: "runs", jobId: saved }, plan).kind, "allow");
     assert.equal(guardAutomationsCall({ action: "add", name: plan.jobs[0].name, payload: { kind: "systemEvent", text: "x" } }, plan).kind, "block");
     assert.equal(guardAutomationsCall({ action: "add", job: { name: "Check", payload: { kind: "agentTurn", message: "[dinner-rush] dr-abcdef-r1-1" } } }, plan).kind, "block");
-    assert.equal(guardAutomationsCall({ action: "add", job: { name: "dr-appointment" } }, plan).kind, "allow");
+    assert.equal(guardAutomationsCall({ action: "add", job: { name: "dr-appointment" } }, plan, NOW.getTime()).kind, "allow");
+    // A hand-made reminder about a dish of the active plan would duplicate the saved ones.
+    assert.equal(guardAutomationsCall({ action: "plan", names: ["Dinner Reminder - Roast Turkey"] }, plan, NOW.getTime()).kind, "block");
+    assert.equal(guardAutomationsCall({ action: "add", job: { name: "Call grandma" } }, plan, NOW.getTime()).kind, "allow");
   });
 });

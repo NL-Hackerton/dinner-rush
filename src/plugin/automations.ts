@@ -67,7 +67,7 @@ function field(obj: unknown, key: string): unknown {
  * save exactly the checked plan; the agent may not add, edit, run or delete them
  * by hand. Every other automation passes untouched.
  */
-export function guardAutomationsCall(params: Record<string, unknown>, plan: PlanState | undefined): GuardDecision {
+export function guardAutomationsCall(params: Record<string, unknown>, plan: PlanState | undefined, now = Date.now()): GuardDecision {
   const action = typeof params.action === "string" ? params.action : "";
   // The tool accepts the job nested under `job` or as flat parameters.
   const job = field(params, "job") ?? params;
@@ -76,10 +76,14 @@ export function guardAutomationsCall(params: Record<string, unknown>, plan: Plan
   const payloadText = `${field(payload, "text") ?? ""} ${field(payload, "message") ?? ""}`;
   const names = Array.isArray(params.names) ? params.names.map(String) : [];
   const createsOurs = JOB_NAME.test(name) || payloadText.includes(REMINDER_MARKER) || names.some((n) => JOB_NAME.test(n));
-  if ((action === "add" || action === "plan") && createsOurs) {
+  // While a plan has reminders pending, a hand-made reminder about one of its dishes would duplicate or contradict them.
+  const pending = plan?.jobs.some((j) => j.jobId && Date.parse(j.reminder.at) > now) ?? false;
+  const about = `${name} ${payloadText} ${names.join(" ")}`.toLowerCase();
+  const dish = pending ? plan!.input.dishes.find((d) => about.includes(d.name.toLowerCase()) || about.includes(d.id.replace(/-/g, " "))) : undefined;
+  if ((action === "add" || action === "plan") && (createsOurs || dish)) {
     return {
       kind: "block",
-      note: "Dinner Rush guard: cooking reminders are created only by dinner_plan and dinner_replan, which save exactly the checked plan. Do not create them with automations.",
+      note: `Dinner Rush guard: cooking reminders${dish ? ` for ${dish.name}` : ""} are already saved by dinner_plan / dinner_replan from the checked plan. Do not create them with automations; use dinner_replan to change them.`,
     };
   }
   const id = typeof params.jobId === "string" ? params.jobId : typeof params.id === "string" ? params.id : undefined;

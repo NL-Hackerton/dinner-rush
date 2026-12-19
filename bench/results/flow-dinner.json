@@ -1,14 +1,25 @@
 {
   "profile": "dinner",
-  "generatedAt": "2026-12-19T09:33:46.903Z",
-  "completed": 12,
+  "generatedAt": "2026-12-19T09:58:30.942Z",
+  "completed": 15,
   "runs": 15,
   "rows": [
     {
       "menu": "easy-01",
       "rep": 1,
-      "completed": false,
-      "error": "spawnSync openclaw ETIMEDOUT"
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 17,
+      "replanSeconds": 18,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
     },
     {
       "menu": "easy-01",
@@ -18,8 +29,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 60,
-      "replanSeconds": 13,
+      "planSeconds": 19,
+      "replanSeconds": 17,
       "planTools": [
         "dinner_plan"
       ],
@@ -30,69 +41,6 @@
     {
       "menu": "easy-01",
       "rep": 3,
-      "completed": false,
-      "error": "spawnSync openclaw ETIMEDOUT"
-    },
-    {
-      "menu": "easy-04",
-      "rep": 1,
-      "planned": true,
-      "scheduled": true,
-      "replanned": true,
-      "rescheduled": true,
-      "completed": true,
-      "planSeconds": 11,
-      "replanSeconds": 8,
-      "planTools": [
-        "dinner_plan"
-      ],
-      "replanTools": [
-        "dinner_replan"
-      ]
-    },
-    {
-      "menu": "easy-04",
-      "rep": 2,
-      "planned": true,
-      "scheduled": true,
-      "replanned": true,
-      "rescheduled": true,
-      "completed": true,
-      "planSeconds": 14,
-      "replanSeconds": 13,
-      "planTools": [
-        "dinner_plan"
-      ],
-      "replanTools": [
-        "dinner_replan"
-      ]
-    },
-    {
-      "menu": "easy-04",
-      "rep": 3,
-      "completed": false,
-      "error": "spawnSync openclaw ETIMEDOUT"
-    },
-    {
-      "menu": "medium-01",
-      "rep": 1,
-      "planned": true,
-      "scheduled": true,
-      "replanned": true,
-      "rescheduled": true,
-      "completed": true,
-      "planSeconds": 18,
-      "replanSeconds": 19,
-      "planTools": [
-        "dinner_plan"
-      ],
-      "replanTools": [
-        "dinner_replan"
-      ]
-    },
-    {
-      "menu": "medium-01",
-      "rep": 2,
       "planned": true,
       "scheduled": true,
       "replanned": true,
@@ -108,8 +56,76 @@
       ]
     },
     {
-      "menu": "medium-01",
+      "menu": "easy-04",
+      "rep": 1,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 13,
+      "replanSeconds": 14,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    },
+    {
+      "menu": "easy-04",
+      "rep": 2,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 17,
+      "replanSeconds": 8,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    },
+    {
+      "menu": "easy-04",
       "rep": 3,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 17,
+      "replanSeconds": 8,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    },
+    {
+      "menu": "medium-01",
+      "rep": 1,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 26,
+      "replanSeconds": 22,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    },
+    {
+      "menu": "medium-01",
+      "rep": 2,
       "planned": true,
       "scheduled": true,
       "replanned": true,
@@ -117,6 +133,23 @@
       "completed": true,
       "planSeconds": 18,
       "replanSeconds": 17,
+      "planTools": [
+        "dinner_plan"
+      ],
+      "replanTools": [
+        "dinner_replan"
+      ]
+    },
+    {
+      "menu": "medium-01",
+      "rep": 3,
+      "planned": true,
+      "scheduled": true,
+      "replanned": true,
+      "rescheduled": true,
+      "completed": true,
+      "planSeconds": 22,
+      "replanSeconds": 23,
       "planTools": [
         "dinner_plan"
       ],
@@ -133,7 +166,7 @@
       "rescheduled": true,
       "completed": true,
       "planSeconds": 15,
-      "replanSeconds": 14,
+      "replanSeconds": 12,
       "planTools": [
         "dinner_plan"
       ],
@@ -149,8 +182,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 17,
-      "replanSeconds": 15,
+      "planSeconds": 21,
+      "replanSeconds": 18,
       "planTools": [
         "dinner_plan"
       ],
@@ -166,8 +199,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 7,
-      "replanSeconds": 8,
+      "planSeconds": 22,
+      "replanSeconds": 12,
       "planTools": [
         "dinner_plan"
       ],
@@ -183,8 +216,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 19,
-      "replanSeconds": 20,
+      "planSeconds": 21,
+      "replanSeconds": 12,
       "planTools": [
         "dinner_plan"
       ],
@@ -200,8 +233,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 25,
-      "replanSeconds": 26,
+      "planSeconds": 34,
+      "replanSeconds": 24,
       "planTools": [
         "dinner_plan"
       ],
@@ -217,8 +250,8 @@
       "replanned": true,
       "rescheduled": true,
       "completed": true,
-      "planSeconds": 27,
-      "replanSeconds": 26,
+      "planSeconds": 30,
+      "replanSeconds": 30,
       "planTools": [
         "dinner_plan"
       ],

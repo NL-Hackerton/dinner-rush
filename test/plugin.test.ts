@@ -25,7 +25,7 @@ function fakeScheduler() {
   const scheduler: Scheduler = {
     async add(input) {
       const id = `00000000-0000-0000-0000-${String(++next).padStart(12, "0")}`;
-      jobs.set(id, { name: input.name, at: input.schedule.at, text: input.payload.text });
+      jobs.set(id, { name: input.name, at: input.schedule.at, text: "text" in input.payload ? input.payload.text : input.payload.message });
       return { id };
     },
     async remove(id) {
@@ -84,7 +84,7 @@ describe("dinner_plan", () => {
   it("saves a checked plan and one automation per distinct step start", async () => {
     const ws = workspace();
     const { scheduler, jobs } = fakeScheduler();
-    const out = await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, scheduler, NOW);
+    const out = await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, scheduler, NOW);
     const plan = readPlan(ws)!;
     assert.equal(check(plan.input, plan.schedule).length, 0);
     const starts = new Set(plan.schedule.steps.map((st) => st.start));
@@ -98,7 +98,7 @@ describe("dinner_plan", () => {
   it("time-warp maps the whole kitchen day onto the next few real minutes", async () => {
     const ws = workspace();
     const { scheduler } = fakeScheduler();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul", timeScale: 60, warpLeadSeconds: 120 }, scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul", timeScale: 60, warpLeadSeconds: 120 }, scheduler, NOW);
     const plan = readPlan(ws)!;
     const first = Date.parse(plan.jobs[0].reminder.at) - NOW.getTime();
     const last = Date.parse(plan.jobs.at(-1)!.reminder.at) - NOW.getTime();
@@ -107,20 +107,20 @@ describe("dinner_plan", () => {
   });
 
   it("asks for the kitchen instead of guessing", async () => {
-    const out = await toolPlan(workspace(), "main", { dishes: ["roast-turkey"], serveAt: "18:00" }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    const out = await toolPlan(workspace(), { agentId: "main" }, { dishes: ["roast-turkey"], serveAt: "18:00" }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     assert.match(out.text, /How many ovens/);
     assert.equal(out.state, undefined);
   });
 
   it("points unknown dishes to dinner_recipe_add", async () => {
-    const out = await toolPlan(workspace(), "main", { ...MENU, dishes: ["beef wellington"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    const out = await toolPlan(workspace(), { agentId: "main" }, { ...MENU, dishes: ["beef wellington"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     assert.match(out.text, /Unknown dishes: beef wellington/);
   });
 
   it("plans a pasted recipe once it is saved", async () => {
     const ws = workspace();
     toolRecipeAdd(ws, "Beef Wellington", ["Sear the beef; 10 min; pan", "Wrap in pastry; 20 min; counter", "Bake; 40 min; oven 200C; rest 10"]);
-    const out = await toolPlan(ws, "main", { ...MENU, dishes: ["beef wellington", "green beans"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    const out = await toolPlan(ws, { agentId: "main" }, { ...MENU, dishes: ["beef wellington", "green beans"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     assert.ok(out.state);
     assert.ok(out.state.schedule.steps.some((s) => s.dishId === "beef-wellington"));
   });
@@ -130,7 +130,7 @@ describe("dinner_replan", () => {
   it("moves reminders: removes the outdated jobs and saves the new ones", async () => {
     const ws = workspace();
     const { scheduler, jobs } = fakeScheduler();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul", timeScale: 60 }, scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul", timeScale: 60 }, scheduler, NOW);
     const later = new Date(NOW.getTime() + 150_000);
     // Reminders that already fired delete themselves (deleteAfterRun); the rest must be removed by the replan.
     const before = new Set([...jobs].filter(([, j]) => Date.parse(j.at) > later.getTime()).map(([id]) => id));
@@ -147,7 +147,7 @@ describe("dinner_replan", () => {
   it("rejects a dish that is not in the plan", async () => {
     const ws = workspace();
     const { scheduler } = fakeScheduler();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, scheduler, NOW);
     const out = await toolReplan(ws, { event: "delay", dish: "lasagna", minutes: 10 }, scheduler, NOW);
     assert.match(out.text, /not in this plan/);
   });
@@ -156,7 +156,7 @@ describe("dinner_replan", () => {
 describe("guard", () => {
   it("blocks agent-made Dinner Rush reminders and edits of saved ones", async () => {
     const ws = workspace();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     const plan = readPlan(ws)!;
     const job = { name: "dr-abc123-r1-1", schedule: { kind: "at", at: "2026-12-24T12:00:00Z" }, sessionTarget: "main", payload: { kind: "systemEvent", text: "x" } };
     assert.equal(guardAutomationsCall({ action: "add", job }, plan).kind, "block");
@@ -170,7 +170,7 @@ describe("guard", () => {
 describe("reminder text", () => {
   it("names the kitchen time, the step and the cook", async () => {
     const ws = workspace();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     const plan = readPlan(ws)!;
     const text = reminderText(plan, plan.jobs[0]);
     assert.match(text, /^Reminder \d\d:\d\d — /);
@@ -221,14 +221,14 @@ describe("review regressions", () => {
   });
 
   it("asks for burners instead of reporting an impossible plan", async () => {
-    const out = await toolPlan(workspace(), "main", { dishes: ["roast-turkey", "mashed-potatoes"], serveAt: "18:00", ovens: 1, cooks: ["Alex"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    const out = await toolPlan(workspace(), { agentId: "main" }, { dishes: ["roast-turkey", "mashed-potatoes"], serveAt: "18:00", ovens: 1, cooks: ["Alex"] }, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     assert.match(out.text, /How many burners/);
   });
 
   it("reports a finished dish instead of crashing on a second step_done", async () => {
     const ws = workspace();
     const { scheduler } = fakeScheduler();
-    await toolPlan(ws, "main", { ...MENU, dishes: ["green beans", "roast-turkey"] }, { timeZone: "Asia/Seoul" }, scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, { ...MENU, dishes: ["green beans", "roast-turkey"] }, { timeZone: "Asia/Seoul" }, scheduler, NOW);
     const plan = readPlan(ws)!;
     plan.schedule.steps = plan.schedule.steps.filter((s) => s.dishId !== "green-beans");
     plan.input.dishes = plan.input.dishes.map((d) => (d.id === "green-beans" ? { ...d, steps: [] } : d));
@@ -239,7 +239,7 @@ describe("review regressions", () => {
 
   it("keeps each merged reminder line tied to steps that start at that exact time", async () => {
     const ws = workspace();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     const plan = readPlan(ws)!;
     for (const job of plan.jobs) {
       for (const id of job.reminder.id.split("+").filter((x) => x !== "serve")) {
@@ -252,7 +252,7 @@ describe("review regressions", () => {
 
   it("guards jobId-style and flat automations calls", async () => {
     const ws = workspace();
-    await toolPlan(ws, "main", MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
+    await toolPlan(ws, { agentId: "main" }, MENU, { timeZone: "Asia/Seoul" }, fakeScheduler().scheduler, NOW);
     const plan = readPlan(ws)!;
     const saved = plan.jobs[0].jobId!;
     assert.equal(guardAutomationsCall({ action: "remove", jobId: saved }, plan).kind, "block");
@@ -264,5 +264,19 @@ describe("review regressions", () => {
     // A hand-made reminder about a dish of the active plan would duplicate the saved ones.
     assert.equal(guardAutomationsCall({ action: "plan", names: ["Dinner Reminder - Roast Turkey"] }, plan, NOW.getTime()).kind, "block");
     assert.equal(guardAutomationsCall({ action: "add", job: { name: "Call grandma" } }, plan, NOW.getTime()).kind, "allow");
+  });
+});
+
+describe("reminder routing", () => {
+  it("posts reminders back to the conversation that made the plan", async () => {
+    const ws = workspace();
+    const { scheduler } = fakeScheduler();
+    const added: unknown[] = [];
+    const spy: Scheduler = { add: async (input) => (added.push(input), scheduler.add(input)), remove: scheduler.remove };
+    await toolPlan(ws, { agentId: "main", sessionKey: "agent:main:tui-1" }, MENU, { timeZone: "Asia/Seoul" }, spy, NOW);
+    const job = added[0] as { sessionTarget: string; payload: { kind: string; message?: string } };
+    assert.equal(job.sessionTarget, "session:agent:main:tui-1");
+    assert.equal(job.payload.kind, "agentTurn");
+    assert.match(job.payload.message!, /^\[dinner-rush\] dr-[0-9a-f]{6}-r1-1$/);
   });
 });

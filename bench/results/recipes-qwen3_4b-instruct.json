@@ -1,19 +1,29 @@
 {
   "model": "qwen3:4b-instruct",
-  "generatedAt": "2026-12-19T09:39:23.411Z",
+  "generatedAt": "2026-12-19T09:48:20.412Z",
   "totals": {
-    "steps": 6,
-    "equipment": 6,
-    "minutes": 6,
-    "ovenTemp": 5,
-    "parsed": 6
+    "steps": 8,
+    "equipment": 8,
+    "minutes": 8,
+    "ovenTemp": 7,
+    "parsed": 10
   },
   "n": 10,
   "rows": [
     {
       "name": "Honey glazed salmon",
-      "error": "Step 3 \"rest 5\" needs at least \"label; duration\". Example: \"Roast the turkey; 3h; oven 165C; hands-off; rest 30\"",
-      "steps": [],
+      "steps": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "oven",
+          15,
+          200
+        ]
+      ],
       "expected": [
         [
           "counter",
@@ -26,15 +36,30 @@
           200
         ]
       ],
-      "sameCount": false,
-      "eq": false,
-      "mins": false,
-      "temps": false
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
     },
     {
       "name": "Garlic bread",
-      "error": "Step 2 \"Spread on the sliced baguette; 0 min; hands-on\" has no duration. Write it like \"45 min\" or \"1h 30m\".",
-      "steps": [],
+      "steps": [
+        [
+          "counter",
+          5,
+          null
+        ],
+        [
+          "none",
+          1,
+          null
+        ],
+        [
+          "oven",
+          12,
+          180
+        ]
+      ],
       "expected": [
         [
           "counter",
@@ -54,8 +79,28 @@
     },
     {
       "name": "Rice pilaf",
-      "error": "Step 4 \"Rest off the heat 10 minutes; rest 10; hands-off\" has no duration. Write it like \"45 min\" or \"1h 30m\".",
-      "steps": [],
+      "steps": [
+        [
+          "burner",
+          5,
+          null
+        ],
+        [
+          "burner",
+          3,
+          null
+        ],
+        [
+          "burner",
+          18,
+          null
+        ],
+        [
+          "burner",
+          1,
+          null
+        ]
+      ],
       "expected": [
         [
           "burner",
@@ -80,8 +125,23 @@
     },
     {
       "name": "Roast pork belly",
-      "error": "Step 4 \"Rest 15 minutes\" needs at least \"label; duration\". Example: \"Roast the turkey; 3h; oven 165C; hands-off; rest 30\"",
-      "steps": [],
+      "steps": [
+        [
+          "none",
+          15,
+          null
+        ],
+        [
+          "oven",
+          120,
+          160
+        ],
+        [
+          "oven",
+          30,
+          230
+        ]
+      ],
       "expected": [
         [
           "counter",
@@ -99,10 +159,10 @@
           230
         ]
       ],
-      "sameCount": false,
-      "eq": false,
-      "mins": false,
-      "temps": false
+      "sameCount": true,
+      "eq": true,
+      "mins": true,
+      "temps": true
     },
     {
       "name": "Caesar salad",

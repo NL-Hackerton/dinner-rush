@@ -35,7 +35,8 @@ export interface ReminderJob {
   schedule: { kind: "at"; at: string };
   sessionTarget: string;
   wakeMode: "now";
-  payload: { kind: "systemEvent"; text: string };
+  /** Main-session jobs carry a system event; jobs bound to a conversation (`session:<key>`) carry an agent turn. */
+  payload: { kind: "systemEvent"; text: string } | { kind: "agentTurn"; message: string };
   deleteAfterRun: true;
 }
 
@@ -48,7 +49,9 @@ export function jobArgs(spec: JobSpec, plan: Pick<PlanState, "agentId" | "sessio
     schedule: { kind: "at", at: spec.reminder.at },
     sessionTarget: plan.sessionTarget,
     wakeMode: "now",
-    payload: { kind: "systemEvent", text: `${REMINDER_MARKER} ${spec.name}` },
+    payload: plan.sessionTarget.startsWith("session:")
+      ? { kind: "agentTurn", message: `${REMINDER_MARKER} ${spec.name}` }
+      : { kind: "systemEvent", text: `${REMINDER_MARKER} ${spec.name}` },
     deleteAfterRun: true,
   };
 }

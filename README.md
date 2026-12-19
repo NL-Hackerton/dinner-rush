@@ -12,9 +12,9 @@ It runs fully local with a 4B model (`qwen3:4b-instruct` on Ollama). No API key 
 |---|---|---|
 | Skill (`skills/dinner-rush/SKILL.md`) | Tells the agent when to plan, when to replan, and to take times only from the tools | The agent invents its own timeline |
 | Plugin tools (`dinner_plan`, `dinner_replan`, `dinner_recipe_add`, `dinner_recipes`, `dinner_check`) | Deterministic backward planner and checker; the model only maps words to arguments | Schedules break kitchen rules (see Benchmarks) |
-| Automations (Gateway scheduler via the `gateway_start` hook) | One one-shot job per reminder; replans delete outdated jobs and save new ones | No timers, or timers that no longer match the plan |
+| Automations (Gateway scheduler via the `gateway_start` and `cron_reconciled` hooks) | One one-shot job per reminder; replans delete outdated jobs and save new ones | No timers, or timers that no longer match the plan |
 | `before_agent_reply` hook (cron trigger) | When a reminder fires, the plugin answers with the planned text; no model call | Each reminder costs a model turn and can be reworded wrongly |
-| `before_tool_call` hook on `automations` | Blocks the agent from creating, editing or deleting cooking reminders by hand | Hand-made reminders drift from the checked plan |
+| `before_tool_call` hook on `automations` | Blocks the agent from creating, editing or deleting Dinner Rush reminders itself, or copying them by hand | Hand-made reminders drift from the checked plan |
 | Agent workspace state | `dinner-rush/plan.json`, `kitchen.json`, printable run sheet and Gantt SVG | Kitchen setup must be repeated; replans have nothing to start from |
 | Channels / Control UI / TUI | The same conversation on WebChat, the terminal UI, or any connected chat app | — |
 
@@ -102,10 +102,10 @@ openclaw config set plugins.entries.dinner-rush.config '{"timeScale":60,"warpLea
 | `timeScale` | `1` | Time-warp factor for demos; `1` is real time |
 | `warpLeadSeconds` | `120` | Time-warp only: delay before the first reminder |
 | `timeZone` | Gateway zone | IANA zone for "18:00"-style serve times |
-| `sessionTarget` | `main` | Session where reminders are posted |
+| `sessionTarget` | the planning conversation | Automation session target for reminders (`main`, or `session:<key>`) |
 | `guard` | `true` | Set `false` only to experiment without the reminder guard |
 
-To get reminders on your phone, connect a chat channel to OpenClaw (for example [Telegram](https://docs.openclaw.ai/channels/telegram)) and talk to the agent there; reminders are posted to the agent's main session.
+To get reminders on your phone, connect a chat channel to OpenClaw (for example [Telegram](https://docs.openclaw.ai/channels/telegram)) and plan the meal from there; reminders are posted back to the conversation that made the plan.
 
 ### Your own recipes
 
@@ -117,6 +117,36 @@ Boil the potatoes; 25 min; pot
 ```
 
 Fields: label; duration (`45 min`, `1h 30m`); equipment (`oven 180C` / `350F`, `burner`, `pan`, `pot`, `counter`); `hands-on` or `hands-off`; `rest N` (minutes before the next step); `hold N` (minutes the result may wait). Twenty-two recipes are bundled in `data/recipes/`.
+
+## Benchmarks
+
+All numbers come from the scripts in `bench/`; raw results are in `bench/results/`.
+
+**Model-only baseline** (`bench/baseline.ts`). Twenty bundled menus (7 easy, 7 medium, 6 hard). The model receives the full recipe data, kitchen and rules, and returns a schedule as JSON or says the meal is impossible. The same `check()` that gates every Dinner Rush plan scores the answer.
+
+| Planner | Menus answered wrongly |
+|---|---|
+| `qwen3:4b-instruct`, plain prompt | 17 / 20 |
+| `qwen3:4b-instruct`, "work backwards and check every resource" prompt | 17 / 20 |
+| `gpt-6.3-astra` via Codex CLI, plain prompt | FRONTIER_LINE |
+| Dinner Rush planner | 0 / 20 |
+
+The 4B model declared most menus impossible; the three it got right are the three menus that really are impossible as asked. A frontier model handles the scheduling well. Dinner Rush's value is that the guarantee does not depend on the model: a 4B local model only has to pick the dishes and the serve time.
+
+**End-to-end flow** (`bench/flow.ts`). Through a running Gateway with `qwen3:4b-instruct`: a fresh chat asks for one of five menus in plain English, then reports a 20-minute delay. A run counts only if the plan has 0 violations, every reminder exists in OpenClaw automations, and after the delay the plan revision advanced and the automations match it.
+
+| Runs completed | Median plan turn | Median replan turn | Slowest turn |
+|---|---|---|---|
+| 15 / 15 | 19 s | 17 s | 34 s |
+
+**Pasted recipes** (`bench/recipes.ts`). Ten recipes written as prose, turned into `dinner_recipe_add` arguments by `qwen3:4b-instruct` and parsed by the plugin: 10/10 parsed, 8/10 with the exact step structure, durations and equipment, 7/10 with every oven temperature right. A first run parsed only 6/10 because the model wrote resting as a separate step; the parser now folds stand-alone rest lines into the previous step.
+
+## Limitations
+
+- A small model can still pick the wrong dish or ask an unnecessary question; tools answer with corrective messages ("did you mean roast-turkey or turkey-gravy?") instead of failing.
+- Bundled recipe times are estimates written for planning, not lab-tested.
+- Reminders are posted to the conversation that made the plan. To get them on a phone, talk to the agent from a connected chat app.
+- Time-warp (`timeScale`) is for demos; real use keeps the default of 1.
 
 ## Rules the planner enforces
 

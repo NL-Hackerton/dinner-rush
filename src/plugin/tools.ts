@@ -28,7 +28,7 @@ export interface DinnerRushConfig {
   warpLeadSeconds?: number;
   /** Set to false to disable the reminder guard hook. */
   guard?: boolean;
-  /** Where reminder jobs run. Default "main". */
+  /** Where reminders are posted. Default: the conversation that made the plan (`session:<key>`), else "main". */
   sessionTarget?: string;
   /** IANA time zone used to read serve times without an offset. Default: the Gateway's zone. */
   timeZone?: string;
@@ -141,11 +141,12 @@ async function scheduleAndSave(workspaceDir: string, state: PlanState, scheduler
   return lines.join("\n");
 }
 
+/** Write the Gantt chart and run sheets; returns their paths relative to the agent workspace. */
 function saveArtifacts(workspaceDir: string, state: PlanState): { svg: string; html: string } {
-  const svg = writeArtifact(workspaceDir, "gantt.svg", ganttSvg(state.schedule, state.input));
-  const html = writeArtifact(workspaceDir, "runsheet.html", runSheetHtml(state));
+  writeArtifact(workspaceDir, "gantt.svg", ganttSvg(state.schedule, state.input));
+  writeArtifact(workspaceDir, "runsheet.html", runSheetHtml(state));
   writeArtifact(workspaceDir, "runsheet.md", runSheetMarkdown(state));
-  return { svg, html };
+  return { svg: "dinner-rush/gantt.svg", html: "dinner-rush/runsheet.html" };
 }
 
 /** Saved jobs of a plan that have not fired yet and so must be deleted when the plan changes. */
@@ -187,7 +188,7 @@ export interface PlanParams {
 
 export function toolPlan(
   workspaceDir: string,
-  agentId: string,
+  owner: { agentId: string; sessionKey?: string },
   params: PlanParams,
   cfg: DinnerRushConfig,
   scheduler: Scheduler | undefined,
@@ -246,14 +247,14 @@ export function toolPlan(
       planId,
       revision: 1,
       createdAt: now.toISOString(),
-      agentId,
+      agentId: owner.agentId,
       input,
       schedule: result.schedule,
       timeScale,
       // reminderClock fires the anchor at warpNow + 1 minute.
       warpNow: new Date(now.getTime() + ((cfg.warpLeadSeconds ?? 120) - 60) * 1000).toISOString(),
       warpAnchorAt: reminderAnchor(result.schedule),
-      sessionTarget: cfg.sessionTarget ?? "main",
+      sessionTarget: cfg.sessionTarget ?? (owner.sessionKey ? `session:${owner.sessionKey}` : "main"),
     };
     const state: PlanState = {
       ...base,
@@ -276,7 +277,7 @@ export function toolPlan(
         "",
         runSheetMarkdown(state),
         "",
-        `Printable run sheet: ${files.html}  Chart: ${files.svg}`,
+        `Printable run sheet: ${files.html}  Chart: ${files.svg} (in the agent workspace)`,
       ].join("\n"),
     };
   });

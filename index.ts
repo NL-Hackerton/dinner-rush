@@ -95,7 +95,7 @@ export default definePluginEntry({
         "Build a conflict-free backward cooking schedule so every dish is ready at serveAt, and save one OpenClaw automation per reminder. Kitchen values are remembered between plans.",
       parameters: PlanParams,
       async execute(_id: string, params: Static<typeof PlanParams>) {
-        return run(async () => (await toolPlan(workspaceFor(ctx), ctx.agentId ?? DEFAULT_AGENT, params, cfg, scheduler)).text);
+        return run(async () => (await toolPlan(workspaceFor(ctx), { agentId: ctx.agentId ?? DEFAULT_AGENT, sessionKey: ctx.sessionKey }, params, cfg, scheduler)).text);
       },
     }));
 

@@ -37,6 +37,8 @@ openclaw onboard --non-interactive --accept-risk --auth-choice ollama \
 git clone https://github.com/NL-Hackerton/dinner-rush && cd dinner-rush && npm install
 openclaw plugins install --link . --accept-capabilities
 openclaw plugins enable dinner-rush
+# Recommended for small local models: keep the Dinner Rush tools directly visible
+openclaw config set tools.toolSearch '{"exclude":[{"name":"dinner_*"},{"name":"automations"}]}' --strict-json
 
 # 3. Run and chat
 openclaw gateway run          # in one terminal

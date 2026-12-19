@@ -1,0 +1,37 @@
+{
+  "id": "dinner-rush",
+  "name": "Dinner Rush",
+  "description": "Conflict-free backward cooking schedules for multi-dish meals, timed reminders through OpenClaw automations, and live replanning.",
+  "categories": ["productivity"],
+  "contracts": {
+    "tools": ["dinner_recipes", "dinner_recipe_add", "dinner_plan", "dinner_check", "dinner_replan"],
+    "conversationAccess": ["read"]
+  },
+  "skills": ["./skills"],
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "timeScale": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Demo time-warp factor. 60 = one real minute per simulated hour. Default 1 (real time)."
+      },
+      "guard": {
+        "type": "boolean",
+        "description": "Block reminders that do not match the checked plan. Default true. Set false only for ablation experiments."
+      },
+      "sessionTarget": {
+        "type": "string",
+        "description": "Automation session target for reminders. Default \"main\"."
+      },
+      "timeZone": {
+        "type": "string",
+        "description": "IANA time zone for clock-style serve times such as \"18:00\". Default: the Gateway's zone."
+      }
+    }
+  }
+}
